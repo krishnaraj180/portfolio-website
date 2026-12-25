@@ -2,21 +2,21 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0b0a14;
-  --bg-wine: #121024;
-  --burgundy-accent: #6c5ce7;
-  --surface: #141322;
-  --surface-2: #1c1a2e;
-  --text: #ffffff;
-  --soft-cream: #e5e7eb;
-  --muted: #9ca3af;
-  --faint: #6b7280;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #7c6cf0;
-  --accent-strong: #6c5ce7;
-  --cyan: #7c6cf0;
-  --emerald: #10b981;
-  --radius: 14px;
+  --bg: #0b1020;
+  --bg-wine: #111a2e;
+  --burgundy-accent: #4f7cff;
+  --surface: #18243a;
+  --surface-2: #1e2d47;
+  --text: #f5f7ff;
+  --soft-cream: #e2e8f0;
+  --muted: #a6b0c3;
+  --faint: #7c89a3;
+  --line: #293650;
+  --accent: #4f7cff;
+  --accent-strong: #3b68eb;
+  --cyan: #a78bfa;
+  --emerald: #4f7cff;
+  --radius: 18px;
 }
 * {
   box-sizing: border-box;
@@ -91,16 +91,16 @@ h3 {
   overflow-x: hidden;
   background:
     radial-gradient(
-      circle at 75% 18%,
-      rgba(108, 92, 231, 0.14),
-      transparent 34rem
+      circle at 15% 12%,
+      rgba(79, 124, 255, 0.16),
+      transparent 36rem
     ),
     radial-gradient(
-      circle at 15% 12%,
-      rgba(108, 92, 231, 0.08),
+      circle at 85% 22%,
+      rgba(167, 139, 250, 0.12),
       transparent 28rem
     ),
-    #0b0a14;
+    linear-gradient(180deg, #0b1020 0%, #111a2e 48%, #0b1020 100%);
   color: var(--text);
 }
 .professional-site::before {
