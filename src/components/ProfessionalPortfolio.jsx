@@ -1,15 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
+  ArrowRight,
+  ArrowUp,
   ArrowUpRight,
+  Award,
   Check,
+  CheckCircle2,
+  Code2,
+  Download,
+  ExternalLink,
   Github,
+  GraduationCap,
+  Layers,
+  LayoutGrid,
   Linkedin,
   Mail,
   MapPin,
   Menu,
   Phone,
+  User,
   X,
 } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
@@ -18,83 +30,73 @@ import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 
 const navItems = [
+  ["Home", "#top"],
   ["About", "#about"],
-  ["Experience", "#experience"],
   ["Skills", "#skills"],
   ["Projects", "#projects"],
+  ["Experience", "#experience"],
   ["Contact", "#contact"],
 ];
-
-function ButtonLink({ href, children, secondary = false, download }) {
-  return (
-    <a
-      href={href}
-      download={download}
-      className={`professional-button ${secondary ? "professional-button-secondary" : ""}`}
-    >
-      {children}
-    </a>
-  );
-}
-
-function SectionHeader({ eyebrow, title, description }) {
-  return (
-    <div className="professional-section-header">
-      <p className="professional-eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {description && (
-        <p className="professional-section-description">{description}</p>
-      )}
-    </div>
-  );
-}
-
-function OpportunityBanner() {
-  return (
-    <div className="professional-opportunity" role="status">
-      <span className="professional-opportunity-dot" aria-hidden="true" />
-      <strong>Open to Full Stack Developer opportunities</strong>
-      <a href="#contact">
-        Let&apos;s connect <ArrowUpRight size={14} />
-      </a>
-    </div>
-  );
-}
 
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="professional-header">
-      <div className="professional-container professional-header-inner">
-        <a href="#top" className="professional-logo" aria-label="Go to top">
-          KR<span>.</span>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0B0A14]/85 backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[72px] w-[min(1180px,calc(100%-32px))] items-center justify-between gap-4">
+        <a
+          href="#top"
+          className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-white"
+        >
+          <span className="font-mono text-[#7C6CF0]">&lt;/&gt;</span>
+          <span>
+            Krishnaraj <span className="text-[#7C6CF0]">R.</span>
+          </span>
         </a>
+
         <button
           type="button"
-          className="mobile-menu-button"
-          onClick={() => setOpen((value) => !value)}
+          className="rounded-lg border border-white/10 p-2 text-white md:hidden"
+          onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close navigation" : "Open navigation"}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
+
         <nav
-          className={`professional-nav ${open ? "professional-nav-open" : ""}`}
+          className={`${
+            open ? "flex" : "hidden"
+          } absolute left-0 right-0 top-[72px] flex-col gap-4 border-b border-white/10 bg-[#0B0A14] p-6 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-none md:bg-transparent md:p-0`}
           aria-label="Main navigation"
         >
-          {navItems.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
+          {navItems.map(([label, href], idx) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className={`text-sm font-medium transition hover:text-[#7C6CF0] ${
+                idx === 0 ? "text-white" : "text-zinc-400"
+              }`}
+            >
               {label}
             </a>
           ))}
-          <ButtonLink
+          <a
             href="/images/Resume.pdf"
             download="Krishnaraj-R-Resume.pdf"
-            secondary
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#141322] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#7C6CF0] hover:text-[#7C6CF0] md:hidden"
           >
-            Resume <ArrowUpRight size={15} />
-          </ButtonLink>
+            Download CV <Download size={14} />
+          </a>
         </nav>
+
+        <a
+          href="/images/Resume.pdf"
+          download="Krishnaraj-R-Resume.pdf"
+          className="hidden items-center gap-2 rounded-lg border border-white/15 bg-[#141322] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#7C6CF0] hover:text-[#7C6CF0] md:inline-flex"
+        >
+          Download CV <Download size={14} />
+        </a>
       </div>
     </header>
   );
@@ -102,103 +104,131 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="professional-hero">
-      <div className="professional-container professional-hero-grid">
-        <div className="professional-hero-copy">
-          <OpportunityBanner />
-          <p className="professional-eyebrow">
-            Full Stack Developer · Tamil Nadu, India
+    <section id="top" className="relative overflow-hidden py-14 md:py-20">
+      <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#141322] px-3.5 py-1.5 text-xs font-medium text-zinc-300">
+            <span>👋</span> Hello, I&apos;m
+          </span>
+
+          <h1 className="mb-2 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Krishnaraj <span className="text-[#7C6CF0]">R.</span>
+          </h1>
+          <p className="mb-4 text-xl font-bold text-zinc-200 sm:text-2xl">
+            {portfolio.role}
           </p>
-          <h1>{portfolio.name}</h1>
-          <p className="professional-lead">{portfolio.summary}</p>
-          <div className="professional-actions">
-            <ButtonLink href="#projects">
-              View my projects <ArrowUpRight size={16} />
-            </ButtonLink>
-            <ButtonLink href={`mailto:${portfolio.email}`} secondary>
-              Get in touch <Mail size={16} />
-            </ButtonLink>
-          </div>
-          <div className="professional-socials">
+          <p className="mb-8 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            {portfolio.summary}
+          </p>
+
+          <div className="mb-8 flex flex-wrap items-center gap-4">
             <a
-              href="https://github.com/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#7C6CF0] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#7C6CF0]/25 transition hover:-translate-y-0.5 hover:bg-[#6C5CE7]"
             >
-              <Github size={17} /> GitHub
+              Hire Me <ArrowRight size={16} />
             </a>
             <a
-              href="https://linkedin.com/in/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#141322] px-6 py-3 text-sm font-semibold text-white transition hover:border-[#7C6CF0]"
             >
-              <Linkedin size={17} /> LinkedIn
-            </a>
-            <a href={`mailto:${portfolio.email}`}>
-              <Mail size={17} /> {portfolio.email}
+              View Projects <LayoutGrid size={16} />
             </a>
           </div>
-          <div className="professional-hero-stats" aria-label="Key highlights">
-            {portfolio.heroStats.map(([value, label]) => (
-              <div className="professional-hero-stat" key={label}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
+
+          <div className="flex items-center gap-4">
+            <span className="text-xs font-medium text-zinc-400">
+              Follow me on
+            </span>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://github.com/krishnaraj180"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#141322] text-zinc-300 transition hover:border-[#7C6CF0] hover:text-white"
+              >
+                <Github size={16} />
+              </a>
+              <a
+                href="https://linkedin.com/in/krishnaraj180"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#141322] text-zinc-300 transition hover:border-[#7C6CF0] hover:text-white"
+              >
+                <Linkedin size={16} />
+              </a>
+              <a
+                href={`mailto:${portfolio.email}`}
+                aria-label="Email"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#141322] text-zinc-300 transition hover:border-[#7C6CF0] hover:text-white"
+              >
+                <Mail size={16} />
+              </a>
+            </div>
           </div>
-        </div>
-        <div className="professional-hero-visual">
-          <div className="professional-photo-wrap">
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="relative mx-auto flex w-full max-w-[380px] items-center justify-center"
+        >
+          <div className="absolute h-72 w-72 rounded-full bg-gradient-to-tr from-[#5B4FE9] to-[#7C6CF0] opacity-85 blur-[2px] sm:h-80 sm:w-80" />
+          <div className="relative z-10 overflow-hidden rounded-3xl border border-white/15 bg-[#141322]/40">
             <img
               src="/images/krishnaraj-portrait.png"
               alt={`${portfolio.name} portrait`}
+              className="h-[340px] w-[300px] object-cover sm:h-[380px] sm:w-[340px]"
             />
           </div>
-          <div className="professional-profile-card">
-            <span>Latest experience</span>
-            <strong>{portfolio.experience[0].role}</strong>
-            <small>
-              {portfolio.experience[0].company} ·{" "}
-              {portfolio.experience[0].location}
-            </small>
+
+          <div className="absolute -left-4 top-1/2 z-20 -translate-y-1/2 rounded-xl border border-white/10 bg-[#141322]/90 px-4 py-3 shadow-xl backdrop-blur-md">
+            <strong className="block text-lg font-bold text-[#7C6CF0]">
+              {portfolio.heroStats[0][0]}
+            </strong>
+            <span className="text-[11px] text-zinc-400">
+              {portfolio.heroStats[0][1]}
+            </span>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
-function About() {
-  return (
-    <section
-      id="about"
-      className="professional-section professional-section-muted"
-    >
-      <div className="professional-container">
-        <SectionHeader
-          eyebrow="About me"
-          title="A practical developer focused on useful products."
-          description={portfolio.summary}
-        />
-        <div className="professional-facts">
+          <div className="absolute -right-4 bottom-8 z-20 rounded-xl border border-white/10 bg-[#141322]/90 px-4 py-3 shadow-xl backdrop-blur-md">
+            <strong className="block text-lg font-bold text-[#7C6CF0]">
+              {portfolio.heroStats[1][0]}
+            </strong>
+            <span className="text-[11px] text-zinc-400">
+              {portfolio.heroStats[1][1]}
+            </span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Horizontal Stats Bar */}
+      <div className="mx-auto mt-14 w-[min(1180px,calc(100%-32px))]">
+        <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-[#141322] p-6 md:grid-cols-4">
           {[
-            ["Location", portfolio.location],
-            ["Focus", portfolio.role],
-            ["Education", "B.Tech Information Technology"],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <span>{label}</span>
-              <strong>{value}</strong>
+            { icon: Code2, value: portfolio.heroStats[0][0], label: portfolio.heroStats[0][1] },
+            { icon: CheckCircle2, value: portfolio.heroStats[1][0], label: portfolio.heroStats[1][1] },
+            { icon: GraduationCap, value: portfolio.heroStats[2][0], label: portfolio.heroStats[2][1] },
+            { icon: Layers, value: portfolio.heroStats[3][0], label: portfolio.heroStats[3][1] },
+          ].map(({ icon: Icon, value, label }) => (
+            <div key={label} className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7C6CF0]/15 text-[#7C6CF0]">
+                <Icon size={20} />
+              </div>
+              <div>
+                <strong className="block text-xl font-bold text-white">
+                  {value}
+                </strong>
+                <span className="text-xs text-zinc-400">{label}</span>
+              </div>
             </div>
-          ))}
-        </div>
-        <div className="professional-workflow-grid" aria-label="Work process">
-          {portfolio.workflow.map(([step, title, description]) => (
-            <article className="professional-workflow-card" key={step}>
-              <span className="professional-workflow-step">{step}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
           ))}
         </div>
       </div>
@@ -206,72 +236,61 @@ function About() {
   );
 }
 
-function Experience() {
+function AboutAndSkills() {
+  const flatSkills = skills.flatMap(([, items]) => items).slice(0, 8);
   return (
-    <section id="experience" className="professional-section">
-      <div className="professional-container">
-        <SectionHeader eyebrow="Experience" title="Professional experience" />
-        <div className="professional-experience-layout">
-          <article className="professional-experience-card">
-            <div className="professional-experience-top">
-              <div>
-                <p className="professional-company">
-                  {portfolio.experience[0].company}
-                </p>
-                <h3>{portfolio.experience[0].role}</h3>
-              </div>
-              <span>{portfolio.experience[0].period}</span>
+    <section id="about" className="py-12">
+      <div
+        id="skills"
+        className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-10 lg:grid-cols-[0.95fr_1.05fr]"
+      >
+        <div>
+          <h2 className="mb-4 text-2xl font-bold text-white">About Me</h2>
+          <p className="mb-6 text-sm leading-relaxed text-zinc-400">
+            {portfolio.summary}
+          </p>
+          <div className="mb-6 grid grid-cols-2 gap-3 text-xs">
+            <div className="rounded-xl border border-white/10 bg-[#141322] p-3.5">
+              <span className="block text-zinc-400">Education</span>
+              <strong className="mt-1 block text-white">
+                B.Tech Information Technology
+              </strong>
             </div>
-            <p className="professional-muted">
-              {portfolio.experience[0].location}
-            </p>
-            <ul>
-              {portfolio.experience[0].highlights.map((highlight) => (
-                <li key={highlight}>
-                  <Check size={16} />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          </article>
-          <aside className="professional-certifications">
-            <p className="professional-eyebrow">Certifications</p>
-            {portfolio.certifications.map(([name, issuer, period]) => (
-              <div className="professional-certification" key={name}>
-                <strong>{name}</strong>
-                <span>{issuer}</span>
-                <small>{period}</small>
+            <div className="rounded-xl border border-white/10 bg-[#141322] p-3.5">
+              <span className="block text-zinc-400">Location</span>
+              <strong className="mt-1 block text-white">
+                {portfolio.location}
+              </strong>
+            </div>
+          </div>
+          <a
+            href="#experience"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#141322] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#7C6CF0]"
+          >
+            More About Me <User size={14} />
+          </a>
+        </div>
+
+        <div>
+          <h2 className="mb-4 text-2xl font-bold text-white">My Skills</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {flatSkills.map((skill) => (
+              <div
+                key={skill}
+                className="rounded-xl border border-white/10 bg-[#141322] p-3.5 transition hover:border-[#7C6CF0]/60"
+              >
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-sm font-semibold text-white">
+                    {skill}
+                  </span>
+                  <Code2 size={14} className="text-[#7C6CF0]" />
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full w-full rounded-full bg-gradient-to-r from-[#6C5CE7] to-[#9D8DF1]" />
+                </div>
               </div>
             ))}
-          </aside>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Skills() {
-  return (
-    <section
-      id="skills"
-      className="professional-section professional-section-muted"
-    >
-      <div className="professional-container">
-        <SectionHeader
-          eyebrow="Technical skills"
-          title="Tools I use to build dependable products."
-        />
-        <div className="professional-skills-grid">
-          {skills.map(([group, items]) => (
-            <article className="professional-skill-group" key={group}>
-              <h3>{group}</h3>
-              <div>
-                {items.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-            </article>
-          ))}
+          </div>
         </div>
       </div>
     </section>
@@ -281,75 +300,102 @@ function Skills() {
 function Projects() {
   const [filter, setFilter] = useState("All");
   const filters = useMemo(
-    () => ["All", ...new Set(projects.map((project) => project.category))],
+    () => ["All", ...new Set(projects.map((p) => p.category))],
     [],
   );
   const visibleProjects = useMemo(
     () =>
       filter === "All"
         ? projects
-        : projects.filter((project) => project.category === filter),
+        : projects.filter((p) => p.category === filter),
     [filter],
   );
 
   return (
-    <section id="projects" className="professional-section">
-      <div className="professional-container">
-        <SectionHeader
-          eyebrow="Selected work"
-          title="Projects built with a focus on clarity and maintainability."
-          description="A selection of interfaces and full stack applications from my portfolio."
-        />
-        <div
-          className="professional-project-toolbar"
-          aria-label="Filter projects"
-        >
-          <span>{visibleProjects.length} projects</span>
-          <div
-            className="professional-project-filters"
-            role="group"
-            aria-label="Project categories"
-          >
+    <section id="projects" className="py-14">
+      <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-2xl font-bold text-white">Featured Projects</h2>
+          <div className="flex flex-wrap gap-2">
             {filters.map((item) => (
               <button
-                type="button"
                 key={item}
-                className={filter === item ? "active" : ""}
+                type="button"
                 onClick={() => setFilter(item)}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                  filter === item
+                    ? "bg-[#7C6CF0] text-white"
+                    : "border border-white/10 bg-[#141322] text-zinc-400 hover:text-white"
+                }`}
               >
                 {item}
               </button>
             ))}
           </div>
         </div>
-        <div className="professional-project-grid">
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {visibleProjects.map((project) => (
-            <article className="professional-project-card" key={project.id}>
-              <a href={`/projects/${project.slug}`}>
-                <div className="professional-project-image">
+            <article
+              key={project.id}
+              className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141322] transition hover:-translate-y-1 hover:border-[#7C6CF0]/60"
+            >
+              <a href={`/projects/${project.slug}`} className="block">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B0A14]">
                   <img
                     src={project.screenshot}
                     alt={project.name}
                     loading="lazy"
+                    className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="professional-project-content">
-                  <div className="professional-project-meta">
-                    <span>{project.category}</span>
-                    <span>{project.projectType}</span>
-                  </div>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <div className="professional-project-tags">
-                    {project.stack.slice(0, 3).map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-                  <span className="professional-project-link">
-                    View case study <ArrowUpRight size={15} />
-                  </span>
-                </div>
               </a>
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="mb-1 text-base font-bold text-white">
+                  <a
+                    href={`/projects/${project.slug}`}
+                    className="hover:text-[#7C6CF0]"
+                  >
+                    {project.name}
+                  </a>
+                </h3>
+                <p className="mb-2 text-[11px] font-medium text-[#7C6CF0]">
+                  {project.stack.slice(0, 3).join(", ")}
+                </p>
+                <p className="mb-4 flex-1 text-xs leading-relaxed text-zinc-400">
+                  {project.description}
+                </p>
+                <div className="flex items-center justify-between border-t border-white/10 pt-3">
+                  {project.live && project.live !== "#" ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#7C6CF0] hover:underline"
+                    >
+                      Live Demo <ExternalLink size={12} />
+                    </a>
+                  ) : (
+                    <a
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#7C6CF0] hover:underline"
+                    >
+                      Case Study <ArrowUpRight size={12} />
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.name} GitHub`}
+                      className="text-zinc-400 transition hover:text-white"
+                    >
+                      <Github size={16} />
+                    </a>
+                  )}
+                </div>
+              </div>
             </article>
           ))}
         </div>
@@ -358,58 +404,116 @@ function Projects() {
   );
 }
 
+function ExperienceAndCertifications() {
+  const exp = portfolio.experience[0];
+  return (
+    <section id="experience" className="py-12">
+      <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl border border-white/10 bg-[#141322] p-6">
+          <h2 className="mb-4 text-xl font-bold text-white">Experience</h2>
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 className="text-base font-bold text-white">{exp.role}</h3>
+              <p className="text-xs font-semibold text-[#7C6CF0]">
+                {exp.company} · {exp.location}
+              </p>
+            </div>
+            <span className="rounded-full bg-[#7C6CF0]/15 px-3 py-1 text-[11px] font-semibold text-[#7C6CF0]">
+              {exp.period}
+            </span>
+          </div>
+          <ul className="space-y-2 text-xs leading-relaxed text-zinc-400">
+            {exp.highlights.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <Check size={14} className="mt-0.5 shrink-0 text-[#7C6CF0]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-[#141322] p-6">
+          <h2 className="mb-4 text-xl font-bold text-white">Certifications</h2>
+          <div className="space-y-3">
+            {portfolio.certifications.map(([name, issuer, period]) => (
+              <div
+                key={name}
+                className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0B0A14] p-4"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7C6CF0]/15 text-[#7C6CF0]">
+                    <Award size={18} />
+                  </div>
+                  <div>
+                    <strong className="block text-sm text-white">{name}</strong>
+                    <span className="text-xs text-zinc-400">{issuer}</span>
+                  </div>
+                </div>
+                <span className="text-xs text-zinc-500">{period}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
-    <section
-      id="contact"
-      className="professional-section professional-contact-section"
-    >
-      <div className="professional-container">
-        <SectionHeader
-          eyebrow="Contact"
-          title="Have a project or opportunity in mind?"
-          description="Tell me what you are building, where it is today and what a good outcome looks like. I will reply with a clear next step."
-        />
-        <div className="professional-contact-grid">
-          <div className="professional-contact-details">
-            <a href={`mailto:${portfolio.email}`}>
-              <Mail size={18} />
-              {portfolio.email}
-            </a>
-            <a href={`tel:${portfolio.phone.replace(/\s+/g, "")}`}>
-              <Phone size={18} />
-              {portfolio.phone}
-            </a>
-            <span>
-              <MapPin size={18} />
-              {portfolio.location}
-            </span>
-            <a
-              href="https://github.com/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={18} />
-              github.com/krishnaraj180
-            </a>
-            <a
-              href="https://linkedin.com/in/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin size={18} />
-              linkedin.com/in/krishnaraj180
-            </a>
-            <ButtonLink
-              href="/images/Resume.pdf"
-              download="Krishnaraj-R-Resume.pdf"
-              secondary
-            >
-              Download resume <ArrowUpRight size={16} />
-            </ButtonLink>
+    <section id="contact" className="py-14">
+      <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-white/10 bg-[#141322] p-6">
+          <div>
+            <h2 className="text-lg font-bold text-white">
+              Let&apos;s Work Together!
+            </h2>
+            <p className="text-xs text-zinc-400">
+              Open to Full Stack Developer opportunities. Let&apos;s build
+              something great together.
+            </p>
           </div>
-          <ContactForm />
+          <div className="flex flex-wrap gap-6 text-xs">
+            <div>
+              <span className="flex items-center gap-1 text-zinc-400">
+                <Mail size={12} className="text-[#7C6CF0]" /> Email
+              </span>
+              <a
+                href={`mailto:${portfolio.email}`}
+                className="font-semibold text-white hover:text-[#7C6CF0]"
+              >
+                {portfolio.email}
+              </a>
+            </div>
+            <div>
+              <span className="flex items-center gap-1 text-zinc-400">
+                <Phone size={12} className="text-[#7C6CF0]" /> Phone
+              </span>
+              <a
+                href={`tel:${portfolio.phone.replace(/\s+/g, "")}`}
+                className="font-semibold text-white hover:text-[#7C6CF0]"
+              >
+                {portfolio.phone}
+              </a>
+            </div>
+            <div>
+              <span className="flex items-center gap-1 text-zinc-400">
+                <MapPin size={12} className="text-[#7C6CF0]" /> Location
+              </span>
+              <span className="font-semibold text-white">
+                {portfolio.location}
+              </span>
+            </div>
+          </div>
+          <a
+            href={`mailto:${portfolio.email}`}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#7C6CF0] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#6C5CE7]"
+          >
+            Get In Touch <ArrowRight size={14} />
+          </a>
         </div>
+
+        <ContactForm />
       </div>
     </section>
   );
@@ -424,18 +528,36 @@ export default function ProfessionalPortfolio() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <About />
-        <Experience />
-        <Skills />
+        <AboutAndSkills />
         <Projects />
+        <ExperienceAndCertifications />
         <Contact />
       </main>
-      <footer className="professional-footer">
-        <div className="professional-container">
-          <span>
-            © {new Date().getFullYear()} {portfolio.name}
-          </span>
-          <span>{portfolio.role}</span>
+      <footer className="border-t border-white/10 bg-[#0B0A14] py-6">
+        <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <span className="font-mono text-[#7C6CF0]">&lt;/&gt;</span>
+            <span>
+              Krishnaraj <span className="text-[#7C6CF0]">R.</span>
+            </span>
+            <span className="ml-2 text-xs font-normal text-zinc-500">
+              © {new Date().getFullYear()} All rights reserved.
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-5 text-xs text-zinc-400">
+            {navItems.map(([label, href]) => (
+              <a key={href} href={href} className="hover:text-white">
+                {label}
+              </a>
+            ))}
+          </div>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#141322] text-zinc-300 transition hover:border-[#7C6CF0] hover:text-white"
+          >
+            <ArrowUp size={15} />
+          </a>
         </div>
       </footer>
     </div>
