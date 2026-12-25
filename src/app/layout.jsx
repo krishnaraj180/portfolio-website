@@ -5,9 +5,9 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://krishnaraj-portfolio.vercel.app";
 
 export const metadata = {
-  title: "Krishnaraj R. | Full Stack Developer — React & MERN",
+  title: "Krishnaraj | MERN Stack & Creative Web Developer",
   description:
-    "Portfolio of Krishnaraj R., a Full Stack Developer specializing in React, Next.js, Node.js and the MERN ecosystem. Building responsive, production-grade web applications.",
+    "Explore Krishnaraj's developer portfolio, featuring modern web applications, React, Next.js, MERN stack projects, and interactive digital experiences.",
   keywords: [
     "Krishnaraj R",
     "Full Stack Developer",
