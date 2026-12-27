@@ -1071,3 +1071,14 @@ h3 {
   background: #14070c;
   color: var(--muted);
 }
+
+
+select.form-control,
+.form-control option {
+  background-color: #f7f9ff;
+  color: #07102b;
+}
+select.form-control {
+  display: block;
+  width: 100%;
+}
