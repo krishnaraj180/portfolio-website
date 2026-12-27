@@ -66,7 +66,7 @@ const SKILL_CATEGORIES = [
   {
     category: "Development Tools",
     icon: Wrench,
-    items: ["Git", "GitHub", "VS Code", "Vercel"],
+    items: ["Git", "GitHub", "VS Code", "Vercel", "Render"],
   },
 ];
 
