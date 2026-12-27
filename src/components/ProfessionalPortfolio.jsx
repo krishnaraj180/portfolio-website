@@ -30,6 +30,7 @@ import {
 import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
 import HeroShowcase from "@/components/HeroShowcase";
+import IntroLoader from "@/components/IntroLoader";
 import SkillsUniverseSection from "@/components/SkillsUniverseSection";
 import { portfolio } from "@/data/portfolio";
 import { projects } from "@/data/projects";
@@ -675,6 +676,7 @@ export default function ProfessionalPortfolio() {
 
   return (
     <div className="professional-site">
+      <IntroLoader />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>

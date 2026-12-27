@@ -29,7 +29,13 @@ export default function HeroShowcase() {
         }}
         aria-hidden="true"
       />
-      {/* Blue diagonal accent panel on the right */}
+      {/* Mobile blue diagonal accent */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[340px] bg-gradient-to-br from-[#0b5cff] via-[#0639b3] to-[#041b5c] sm:h-[400px] lg:hidden"
+        style={{ clipPath: "polygon(0 22%, 100% 0, 100% 100%, 0% 100%)" }}
+        aria-hidden="true"
+      />
+      {/* Desktop blue diagonal accent panel on the right */}
       <div
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] bg-gradient-to-br from-[#0b5cff] via-[#0639b3] to-[#041b5c] lg:block"
         style={{ clipPath: "polygon(18% 0, 100% 0, 100% 100%, 0% 100%)" }}
@@ -119,7 +125,7 @@ export default function HeroShowcase() {
         </div>
 
         {/* Right Portrait */}
-        <div className="relative z-10 h-[360px] sm:h-[420px] lg:h-full">
+        <div className="relative z-10 h-[320px] sm:h-[400px] lg:h-full">
           <div
             className="pointer-events-none absolute bottom-4 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-sky-300/35 blur-3xl"
             aria-hidden="true"
