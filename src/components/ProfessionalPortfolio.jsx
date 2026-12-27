@@ -34,6 +34,7 @@ import {
   X,
 } from "lucide-react";
 import AboutSection from "@/components/AboutSection";
+import ContactDock from "@/components/ContactDock";
 import ContactForm from "@/components/ContactForm";
 import HeroShowcase from "@/components/HeroShowcase";
 import IntroLoader from "@/components/IntroLoader";
@@ -355,21 +356,54 @@ function Projects({ onQuickView }) {
               experiences through code.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {filters.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setFilter(item)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                  filter === item
-                    ? "bg-[#0B5CFF] text-white"
-                    : "border border-[#07102B]/15 bg-[#FFFFFF] text-[#1E293B] hover:border-[#0B5CFF]"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+          <div className="relative max-w-full">
+            {/* Soft blue & violet blurred blobs behind the glass bar */}
+            <div
+              className="pointer-events-none absolute -left-3 -top-2 h-12 w-24 rounded-full bg-[#0b5cff]/35 blur-xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-2 -right-3 h-12 w-24 rounded-full bg-violet-400/35 blur-xl"
+              aria-hidden="true"
+            />
+
+            <div
+              className="filter-glass-bar relative z-10 inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full p-1.5"
+              role="tablist"
+              aria-label="Filter projects by category"
+            >
+              {filters.map((item) => {
+                const isActive = filter === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setFilter(item)}
+                    className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5cff] ${
+                      isActive
+                        ? "!text-white"
+                        : "bg-transparent !text-[#07102b] hover:bg-white/55 hover:!text-[#0b5cff]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="projectFilterPill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="filter-pill-active absolute inset-0 rounded-full"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{item}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -663,94 +697,12 @@ function ExperienceAndEducation() {
 }
 
 function Contact() {
-  const [copied, setCopied] = useState("");
-
-  function handleCopy(label, value) {
-    navigator.clipboard?.writeText(value);
-    setCopied(`${label} copied!`);
-    setTimeout(() => setCopied(""), 2200);
-  }
-
   return (
     <section
       id="contact"
-      className="border-t border-[#07102B]/10 bg-[#FFFFFF]/70 py-16"
+      className="border-t border-[#07102B]/10 bg-[#FFFFFF]/70 py-20"
     >
       <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
-        <div className="mb-8">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0B5CFF]">
-            LET&apos;S CONNECT
-          </p>
-          <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-[#07102B] sm:text-4xl">
-            LET&apos;S BUILD SOMETHING{" "}
-            <span className="text-[#0B5CFF]">AMAZING TOGETHER.</span>
-          </h2>
-          <p className="max-w-xl text-sm text-[#475569]">
-            Have an opportunity, project idea, or just want to connect? I&apos;d
-            love to hear from you.
-          </p>
-        </div>
-
-        <div className="relative mb-8 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
-          {copied && (
-            <span className="absolute -top-3 right-6 rounded-full bg-[#0B5CFF] px-3 py-1 text-xs font-bold text-[#07102B] shadow-lg">
-              {copied}
-            </span>
-          )}
-          <div className="flex flex-wrap gap-6 text-xs">
-            <div>
-              <span className="flex items-center gap-1 text-[#475569]">
-                <Mail size={12} className="text-[#0B5CFF]" /> Email
-              </span>
-              <button
-                type="button"
-                onClick={() => handleCopy("Email", portfolio.email)}
-                className="font-semibold text-[#07102B] hover:text-[#0B5CFF]"
-              >
-                {portfolio.email}
-              </button>
-            </div>
-            <div>
-              <span className="flex items-center gap-1 text-[#475569]">
-                <Phone size={12} className="text-[#0B5CFF]" /> Phone
-              </span>
-              <button
-                type="button"
-                onClick={() => handleCopy("Phone", portfolio.phone)}
-                className="font-semibold text-[#07102B] hover:text-[#0B5CFF]"
-              >
-                {portfolio.phone}
-              </button>
-            </div>
-            <div>
-              <span className="flex items-center gap-1 text-[#475569]">
-                <MapPin size={12} className="text-[#0B5CFF]" /> Location
-              </span>
-              <span className="font-semibold text-[#07102B]">
-                {portfolio.location}
-              </span>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#07102B]/20 px-4 text-xs font-semibold text-[#07102B] hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
-            >
-              <Github size={14} /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#07102B]/20 px-4 text-xs font-semibold text-[#07102B] hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
-            >
-              <Linkedin size={14} /> LinkedIn
-            </a>
-          </div>
-        </div>
-
         <div className="glass-strong p-3 sm:p-4">
           <ContactForm />
         </div>
@@ -980,6 +932,10 @@ export default function ProfessionalPortfolio() {
           </motion.div>
         </div>
       )}
+
+      <div className="bg-[#FFFFFF]/70 py-10">
+        <ContactDock />
+      </div>
 
       <footer className="border-t border-[#07102B]/10 bg-[#FFFFFF] py-6">
         <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-wrap items-center justify-between gap-4">
