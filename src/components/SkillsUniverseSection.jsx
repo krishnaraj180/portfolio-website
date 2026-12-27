@@ -1,8 +1,15 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, Sparkles, Torus } from "@react-three/drei";
+import {
+  Float,
+  Html,
+  Line,
+  MeshDistortMaterial,
+  Sparkles,
+  Torus,
+} from "@react-three/drei";
 import { motion } from "framer-motion";
 import {
   ChevronDown,
@@ -82,11 +89,114 @@ const SKILL_CATEGORIES = [
   },
 ];
 
-function UniverseCore() {
+const ORBIT_GROUPS = [
+  { id: "frontend", category: "Frontend" },
+  { id: "backend", category: "Backend & APIs" },
+  { id: "database", category: "Database" },
+];
+
+const ORBIT_LABELS = ORBIT_TECHS.map((tech, index) => ({
+  ...tech,
+  index,
+  group:
+    ORBIT_GROUPS.find((group) =>
+      SKILL_CATEGORIES.find(
+        (category) => category.category === group.category,
+      )?.items.includes(tech.name),
+    )?.id || "frontend",
+}));
+
+const GROUP_ANCHORS = {
+  frontend: [-1.65, 0.82, 0.05],
+  backend: [1.5, 0.5, 0.02],
+  database: [0, -1.22, -0.02],
+};
+
+const LABEL_POSITIONS = ORBIT_LABELS.map((_, index) => {
+  const angle = -Math.PI / 2 + (index / ORBIT_LABELS.length) * Math.PI * 2;
+  return [Math.cos(angle) * 2.05, Math.sin(angle) * 1.22, 0.12];
+});
+
+function OrbitLabels({ activeTechName, mobile, reducedMotion }) {
+  const orbitRef = useRef(null);
+  const labels = mobile
+    ? ORBIT_LABELS.filter(
+        (tech) => tech.index % 2 === 0 || tech.name === activeTechName,
+      ).slice(0, 5)
+    : ORBIT_LABELS;
+
+  useFrame((_, delta) => {
+    if (!orbitRef.current || reducedMotion) return;
+    orbitRef.current.rotation.y += delta * 0.12;
+  });
+
+  return (
+    <group ref={orbitRef}>
+      {labels.map((tech) => {
+        const position = LABEL_POSITIONS[tech.index];
+        const isSelected = tech.name === activeTechName;
+        return (
+          <Html
+            key={tech.name}
+            position={position}
+            center
+            distanceFactor={4.6}
+            zIndexRange={[0, 10]}
+            className="pointer-events-none"
+          >
+            <span
+              className={`pointer-events-none block max-w-[90px] rounded-full border px-2 py-1 text-center text-[9px] font-semibold leading-tight whitespace-nowrap shadow-lg backdrop-blur-sm sm:max-w-[116px] sm:px-2.5 sm:text-[10px] ${
+                isSelected
+                  ? "border-[#4F7CFF]/80 bg-[#4F7CFF]/25 text-[#F5F7FF] shadow-[#4F7CFF]/30"
+                  : "border-[#A78BFA]/35 bg-[#0B1020]/85 text-[#E2E8F0]"
+              }`}
+            >
+              {tech.name}
+            </span>
+          </Html>
+        );
+      })}
+    </group>
+  );
+}
+
+function GroupConnectors() {
+  return (
+    <group position={[0, 0, -0.12]}>
+      <Line
+        points={[GROUP_ANCHORS.frontend, GROUP_ANCHORS.backend]}
+        color="#4F7CFF"
+        lineWidth={0.7}
+        transparent
+        opacity={0.42}
+      />
+      <Line
+        points={[GROUP_ANCHORS.backend, GROUP_ANCHORS.database]}
+        color="#A78BFA"
+        lineWidth={0.7}
+        transparent
+        opacity={0.42}
+      />
+      <Line
+        points={[GROUP_ANCHORS.database, GROUP_ANCHORS.frontend]}
+        color="#4F7CFF"
+        lineWidth={0.7}
+        transparent
+        opacity={0.42}
+      />
+    </group>
+  );
+}
+
+function UniverseCore({ activeTechName, mobile, reducedMotion }) {
   const groupRef = useRef(null);
+  const activeIndex = ORBIT_TECHS.findIndex(
+    (tech) => tech.name === activeTechName,
+  );
+  const activeColor = activeIndex % 2 === 0 ? "#4F7CFF" : "#A78BFA";
 
   useFrame(({ pointer }) => {
-    if (!groupRef.current) return;
+    if (!groupRef.current || reducedMotion) return;
     groupRef.current.rotation.y +=
       (pointer.x * 0.5 - groupRef.current.rotation.y) * 0.05;
     groupRef.current.rotation.x +=
@@ -99,7 +209,7 @@ function UniverseCore() {
         <mesh scale={1.1}>
           <icosahedronGeometry args={[1, 16]} />
           <MeshDistortMaterial
-            color="#4F7CFF"
+            color={activeColor}
             emissive="#111A2E"
             emissiveIntensity={0.7}
             roughness={0.18}
@@ -111,8 +221,8 @@ function UniverseCore() {
       </Float>
       <Torus args={[1.65, 0.025, 16, 80]} rotation={[Math.PI / 3, 0.4, 0]}>
         <meshStandardMaterial
-          color="#4F7CFF"
-          emissive="#4F7CFF"
+          color={activeColor}
+          emissive={activeColor}
           emissiveIntensity={0.6}
           roughness={0.2}
           metalness={0.9}
@@ -120,8 +230,8 @@ function UniverseCore() {
       </Torus>
       <Torus args={[2.0, 0.02, 16, 80]} rotation={[-Math.PI / 4, 0.6, 0]}>
         <meshStandardMaterial
-          color="#A78BFA"
-          emissive="#A78BFA"
+          color={activeColor === "#4F7CFF" ? "#A78BFA" : "#4F7CFF"}
+          emissive={activeColor === "#4F7CFF" ? "#A78BFA" : "#4F7CFF"}
           emissiveIntensity={0.55}
           roughness={0.2}
           metalness={0.9}
@@ -135,6 +245,7 @@ function UniverseCore() {
         opacity={0.45}
         color="#A78BFA"
       />
+      <GroupConnectors />
     </group>
   );
 }
@@ -144,6 +255,36 @@ export default function SkillsUniverseSection() {
   const [expanded, setExpanded] = useState(() =>
     Object.fromEntries(SKILL_CATEGORIES.map((c) => [c.category, true])),
   );
+  const [isVisible, setIsVisible] = useState(true);
+  const [mobile, setMobile] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const universeRef = useRef(null);
+
+  useEffect(() => {
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const mobileQuery = window.matchMedia("(max-width: 640px)");
+    const updateMediaState = () => {
+      setReducedMotion(reducedMotionQuery.matches);
+      setMobile(mobileQuery.matches);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "120px 0px" },
+    );
+
+    updateMediaState();
+    if (universeRef.current) observer.observe(universeRef.current);
+    reducedMotionQuery.addEventListener?.("change", updateMediaState);
+    mobileQuery.addEventListener?.("change", updateMediaState);
+
+    return () => {
+      observer.disconnect();
+      reducedMotionQuery.removeEventListener?.("change", updateMediaState);
+      mobileQuery.removeEventListener?.("change", updateMediaState);
+    };
+  }, []);
 
   function toggleCategory(cat) {
     setExpanded((prev) => ({ ...prev, [cat]: !prev[cat] }));
@@ -166,13 +307,19 @@ export default function SkillsUniverseSection() {
         </div>
 
         {/* Interactive 3D Technology Universe */}
-        <div className="mb-12 rounded-2xl border border-[#293650] bg-[#111A2E]/75 p-6 backdrop-blur-xl md:p-8">
+        <div className="mb-12 overflow-hidden rounded-2xl border border-[#293650] bg-[#111A2E]/75 p-6 backdrop-blur-xl md:p-8">
           <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative flex h-[230px] items-center justify-center">
+            <div
+              ref={universeRef}
+              className="relative flex h-[230px] items-center justify-center"
+            >
               <Canvas
-                dpr={[1, 1.5]}
+                dpr={mobile ? 1 : [1, 1.5]}
                 camera={{ position: [0, 0, 4.6], fov: 45 }}
-                gl={{ antialias: true, alpha: true }}
+                frameloop={
+                  isVisible ? (reducedMotion ? "demand" : "always") : "never"
+                }
+                gl={{ antialias: !mobile, alpha: true }}
               >
                 <ambientLight intensity={0.7} />
                 <directionalLight
@@ -190,9 +337,16 @@ export default function SkillsUniverseSection() {
                   intensity={1.4}
                   color="#A78BFA"
                 />
-                <Suspense fallback={null}>
-                  <UniverseCore />
-                </Suspense>
+                <UniverseCore
+                  activeTechName={activeTech.name}
+                  mobile={mobile}
+                  reducedMotion={reducedMotion}
+                />
+                <OrbitLabels
+                  activeTechName={activeTech.name}
+                  mobile={mobile}
+                  reducedMotion={reducedMotion}
+                />
               </Canvas>
             </div>
 
