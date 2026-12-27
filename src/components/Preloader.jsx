@@ -55,7 +55,11 @@ export default function Preloader() {
           >
             <motion.span
               animate={{ opacity: [1, 0.4, 1] }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              transition={{
+                duration: 1.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
             >
               K
             </motion.span>

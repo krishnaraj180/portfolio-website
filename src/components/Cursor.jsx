@@ -34,7 +34,9 @@ export default function Cursor() {
     const checkHover = (e) => {
       const target = e.target;
       setHovering(
-        target.closest("a, button, [role='button'], label[for], select, textarea, input") !== null
+        target.closest(
+          "a, button, [role='button'], label[for], select, textarea, input",
+        ) !== null,
       );
     };
 
@@ -53,8 +55,11 @@ export default function Cursor() {
     };
   }, [mouseX, mouseY]);
 
-  if (typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches) return null;
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches
+  )
+    return null;
 
   return (
     <>
@@ -74,9 +79,14 @@ export default function Cursor() {
         animate={{
           opacity: visible ? 1 : 0,
           scale: clicking ? 0.75 : hovering ? 1.6 : 1,
-          borderColor: hovering ? "var(--accent-color)" : "rgba(255,255,255,0.4)",
+          borderColor: hovering
+            ? "var(--accent-color)"
+            : "rgba(255,255,255,0.4)",
         }}
-        transition={{ scale: { duration: 0.15 }, borderColor: { duration: 0.2 } }}
+        transition={{
+          scale: { duration: 0.15 },
+          borderColor: { duration: 0.2 },
+        }}
         aria-hidden="true"
       />
 

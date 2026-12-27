@@ -41,8 +41,8 @@ export default function AboutSection() {
               </p>
               <p className="m-0">
                 My focus is on crafting clean user interfaces, structuring
-                reusable components, building dependable REST APIs, and
-                shipping full-stack applications from concept to deployment.
+                reusable components, building dependable REST APIs, and shipping
+                full-stack applications from concept to deployment.
               </p>
             </div>
           </motion.div>
@@ -100,7 +100,6 @@ export default function AboutSection() {
                 {exp.highlights[0]}
               </p>
             </div>
-
           </motion.div>
         </div>
 

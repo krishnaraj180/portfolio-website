@@ -40,7 +40,11 @@ export default function ContactForm() {
         headers: { Accept: "application/json" },
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === false || result.success === "false") {
+      if (
+        !response.ok ||
+        result.success === false ||
+        result.success === "false"
+      ) {
         throw new Error(result.message || "Submission failed");
       }
 
@@ -122,7 +126,11 @@ export default function ContactForm() {
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />
 
-      <motion.h3 variants={inputVariant} custom={0} className="text-xl font-bold">
+      <motion.h3
+        variants={inputVariant}
+        custom={0}
+        className="text-xl font-bold"
+      >
         Let&apos;s start a conversation
       </motion.h3>
       <motion.p
@@ -130,7 +138,8 @@ export default function ContactForm() {
         custom={1}
         className="mt-2 text-sm leading-6 text-zinc-400"
       >
-        Share a few details about the opportunity or project and I&apos;ll reply by email.
+        Share a few details about the opportunity or project and I&apos;ll reply
+        by email.
       </motion.p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -144,7 +153,9 @@ export default function ContactForm() {
           >
             <span>
               {f.label}
-              {!f.required && <span className="text-zinc-500"> (optional)</span>}
+              {!f.required && (
+                <span className="text-zinc-500"> (optional)</span>
+              )}
             </span>
             <input
               id={f.id}
@@ -293,10 +304,7 @@ export default function ContactForm() {
                 className="mt-0.5 shrink-0 text-cyan-300"
               />
             ) : (
-              <AlertCircle
-                size={18}
-                className="mt-0.5 shrink-0 text-red-300"
-              />
+              <AlertCircle size={18} className="mt-0.5 shrink-0 text-red-300" />
             )}
             {toast.message}
           </motion.div>

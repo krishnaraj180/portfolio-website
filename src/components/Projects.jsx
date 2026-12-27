@@ -28,13 +28,21 @@ export default function Projects({ initialShowAll = false }) {
 
   const categories = [
     "All",
-    ...new Set(projects.flatMap((project) => [project.projectType, project.category]).filter(Boolean)),
+    ...new Set(
+      projects
+        .flatMap((project) => [project.projectType, project.category])
+        .filter(Boolean),
+    ),
   ];
 
   const categoryProjects =
     activeCategory === "All"
       ? projects
-      : projects.filter((project) => project.category === activeCategory || project.projectType === activeCategory);
+      : projects.filter(
+          (project) =>
+            project.category === activeCategory ||
+            project.projectType === activeCategory,
+        );
 
   const visibleProjects =
     activeCategory === "All" && !showAll
@@ -43,7 +51,11 @@ export default function Projects({ initialShowAll = false }) {
 
   return (
     <>
-      {!initialShowAll && <ProjectExhibition projects={projects.filter((project) => project.featured).slice(0, 4)} />}
+      {!initialShowAll && (
+        <ProjectExhibition
+          projects={projects.filter((project) => project.featured).slice(0, 4)}
+        />
+      )}
       {/* Filter buttons */}
       <div
         className="mb-7 flex flex-wrap gap-2"
@@ -138,7 +150,9 @@ export default function Projects({ initialShowAll = false }) {
 
                 {p.outcome && (
                   <p className="mt-3 rounded-lg border border-cyan-300/10 bg-cyan-300/5 px-3 py-2 text-sm leading-6 text-cyan-100/80">
-                    <span className="font-semibold text-cyan-200">Client value:</span>{" "}
+                    <span className="font-semibold text-cyan-200">
+                      Client value:
+                    </span>{" "}
                     {p.outcome}
                   </p>
                 )}
