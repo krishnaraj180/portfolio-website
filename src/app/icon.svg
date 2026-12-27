@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Krishnaraj R. logo</title>
+  <svg x="0" y="105" width="512" height="301" viewBox="70 55 1370 805" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#0a52ff"/><stop offset="1" stop-color="#04185f"/></linearGradient>
+      <linearGradient id="main" gradientUnits="userSpaceOnUse" x1="200" y1="740" x2="1000" y2="90"><stop offset="0" stop-color="#061e78"/><stop offset=".55" stop-color="#0650ff"/><stop offset="1" stop-color="#00e5ff"/></linearGradient>
+      <linearGradient id="bowl" gradientUnits="userSpaceOnUse" x1="820" y1="200" x2="1350" y2="270"><stop offset="0" stop-color="#030b33"/><stop offset=".5" stop-color="#05206f"/><stop offset="1" stop-color="#086bff"/></linearGradient>
+      <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="760" y1="420" x2="1300" y2="810"><stop offset="0" stop-color="#0646e8"/><stop offset=".45" stop-color="#0663ff"/><stop offset="1" stop-color="#00e5ff"/></linearGradient>
+      <linearGradient id="low" gradientUnits="userSpaceOnUse" x1="460" y1="480" x2="900" y2="780"><stop offset="0" stop-color="#04134f"/><stop offset="1" stop-color="#0a55ff"/></linearGradient>
+    </defs>
+    <path fill="url(#bar)" d="M333 72H250C150 72 92 130 92 225V590C130 500 220 395 333 290Z"/>
+    <path fill="url(#low)" d="M405 535L560 405C580 405 592 410 605 422L972 781H710C672 781 650 770 625 748Z"/>
+    <path fill="url(#bowl)" d="M755 271C850 195 915 83 1060 82C1240 82 1357 200 1357 335C1357 450 1260 522 1150 522H1100L975 398H1110C1150 398 1182 370 1182 334C1182 298 1150 271 1110 271Z"/>
+    <path fill="url(#leg)" d="M722 440C712 415 730 398 760 398H975C1005 398 1030 415 1055 440L1415 793L1190 812C1140 815 1105 805 1070 772Z"/>
+    <path fill="url(#main)" d="M262 841C160 800 95 730 95 640C95 560 150 470 250 385L540 135C580 100 625 83 690 83H1060C985 90 935 115 880 162C800 232 760 270 690 314L500 450C380 535 290 590 220 655C155 725 165 800 262 841Z"/>
+    <path fill="#030d3d" d="M262 841C165 800 155 725 220 655C290 590 345 560 405 516V537L300 660C225 745 225 800 262 841Z"/>
+    <path fill="none" stroke="#5cf2ff" stroke-width="4" d="M1060 83C985 90 935 115 880 162C800 232 760 270 690 314L500 450C380 535 290 590 220 655"/>
+  </svg>
+</svg>
