@@ -319,18 +319,23 @@ export default function ContactForm() {
         custom={9}
         type="submit"
         disabled={status === "sending"}
-        className="accent-bg accent-button mt-5 inline-flex items-center gap-2 rounded-md px-5 py-3 font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
-        whileHover={{ scale: status === "sending" ? 1 : 1.03 }}
-        whileTap={{ scale: status === "sending" ? 1 : 0.97 }}
+        className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0b5cff] to-[#0639b3] px-5 text-xs font-bold !text-white shadow-md shadow-[#0b5cff]/25 transition hover:from-[#0948cc] hover:to-[#041b5c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5cff] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65"
+        whileHover={{ scale: status === "sending" ? 1 : 1.01 }}
+        whileTap={{ scale: status === "sending" ? 1 : 0.99 }}
       >
-        {status === "sending" && <span className="spinner" />}
-        {status === "success" && <CheckCircle2 size={17} />}
+        {status === "sending" && (
+          <span
+            className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+            aria-hidden="true"
+          />
+        )}
+        {status === "success" && <CheckCircle2 size={17} aria-hidden="true" />}
         {status === "sending"
           ? "Sending..."
           : status === "success"
             ? "Sent!"
             : "Send inquiry"}
-        {status === "idle" && <ArrowUpRight size={17} aria-hidden="true" />}
+        {status === "idle" && <Send size={16} aria-hidden="true" />}
       </motion.button>
 
       <motion.p

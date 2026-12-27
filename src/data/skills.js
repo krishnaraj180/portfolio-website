@@ -26,5 +26,5 @@ export const skills = [
       "REST API Design",
     ],
   ],
-  ["Tools & DevOps", ["Git", "GitHub", "VS Code", "Postman", "Vercel", "npm"]],
+  ["Tools & DevOps", ["Git", "GitHub", "VS Code", "Postman", "Vercel", "Render", "npm"]],
 ];
