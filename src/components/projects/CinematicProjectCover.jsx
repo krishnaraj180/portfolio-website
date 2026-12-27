@@ -24,7 +24,7 @@ export default function CinematicProjectCover({ project, index }) {
     pointerX.set(0);
     pointerY.set(0);
   };
-  const accent = project.accent || "#a78bfa";
+  const accent = project.accent || "#0b5cff";
   const estimateType = project.inquiryCategory?.toLowerCase().includes("saas")
     ? "saas"
     : project.inquiryCategory?.toLowerCase().includes("business")
@@ -36,7 +36,7 @@ export default function CinematicProjectCover({ project, index }) {
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ rotateX, rotateY, transformPerspective: 1200 }}
-      className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#111114] p-5 sm:p-8"
+      className="group relative overflow-hidden rounded-[2rem] border border-[#d5def5] bg-white p-5 sm:p-8"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
@@ -52,18 +52,18 @@ export default function CinematicProjectCover({ project, index }) {
           >
             {String(index + 1).padStart(2, "0")} / {project.category}
           </p>
-          <h3 className="mt-5 text-4xl font-medium tracking-[-.06em] text-white sm:text-6xl">
+          <h3 className="mt-5 text-4xl font-medium tracking-[-.06em] text-[#07102b] sm:text-6xl">
             {project.title}
             <span style={{ color: accent }}>.</span>
           </h3>
-          <p className="mt-5 max-w-md text-sm leading-7 text-zinc-400">
+          <p className="mt-5 max-w-md text-sm leading-7 text-[#3d4766]">
             {project.description}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {project.stack.slice(0, 4).map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400"
+                className="rounded-full border border-[#d5def5] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#3d4766]"
               >
                 {item}
               </span>
@@ -79,7 +79,7 @@ export default function CinematicProjectCover({ project, index }) {
             </a>
             <a
               href={inquiryHref}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm text-zinc-300 transition hover:border-white/40 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d5def5] px-4 py-2.5 text-sm text-[#3d4766] transition hover:border-white/40 hover:text-[#07102b]"
             >
               Build something similar <ArrowUpRight size={15} />
             </a>
@@ -88,7 +88,7 @@ export default function CinematicProjectCover({ project, index }) {
                 href={project.live}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm text-zinc-300 transition hover:border-white/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#d5def5] px-4 py-2.5 text-sm text-[#3d4766] transition hover:border-white/40 hover:text-[#07102b]"
               >
                 Live demo <ArrowUpRight size={15} />
               </a>
@@ -98,7 +98,7 @@ export default function CinematicProjectCover({ project, index }) {
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm text-zinc-300 transition hover:border-white/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#d5def5] px-4 py-2.5 text-sm text-[#3d4766] transition hover:border-white/40 hover:text-[#07102b]"
               >
                 <Github size={15} />
                 Source
@@ -106,7 +106,7 @@ export default function CinematicProjectCover({ project, index }) {
             )}
           </div>
         </div>
-        <div className="relative rounded-2xl border border-white/10 bg-black/30 p-3 shadow-2xl">
+        <div className="relative rounded-2xl border border-[#d5def5] bg-black/30 p-3 shadow-2xl">
           <div className="mb-3 flex items-center gap-1.5 px-2">
             <span className="h-2 w-2 rounded-full bg-red-300/70" />
             <span className="h-2 w-2 rounded-full bg-amber-200/70" />
