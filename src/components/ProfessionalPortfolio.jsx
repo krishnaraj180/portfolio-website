@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
@@ -30,11 +29,8 @@ import {
 } from "lucide-react";
 import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
+import HeroShowcase from "@/components/HeroShowcase";
 import SkillsUniverseSection from "@/components/SkillsUniverseSection";
-
-const Hero3DCanvas = dynamic(() => import("@/components/Hero3DCanvas"), {
-  ssr: false,
-});
 import { portfolio } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 
@@ -94,23 +90,23 @@ function Header({ activeSection, onOpenResume }) {
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#F5F7FF]/10 bg-[#0B1020]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
       <motion.div
         style={{ scaleX, transformOrigin: "0%" }}
-        className="h-[2px] w-full bg-[#4F7CFF]"
+        className="h-[2px] w-full bg-[#0b5cff]"
       />
       <div className="mx-auto flex min-h-[72px] w-[min(1180px,calc(100%-32px))] items-center justify-between gap-4">
         <a
           href="#top"
-          className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-[#F5F7FF]"
+          className="flex items-center gap-2 text-lg font-extrabold tracking-tight !text-[#07102b]"
         >
-          <span className="font-mono text-[#4F7CFF]">&lt;/&gt;</span>
+          <span className="font-mono text-[#0b5cff]">&lt;/&gt;</span>
           <span>Krishnaraj.R</span>
         </a>
 
         <button
           type="button"
-          className="rounded-lg border border-[#F5F7FF]/15 p-2 text-[#F5F7FF] md:hidden"
+          className="rounded-lg border border-slate-200 p-2 text-[#07102b] md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close navigation" : "Open navigation"}
@@ -121,7 +117,7 @@ function Header({ activeSection, onOpenResume }) {
         <nav
           className={`${
             open ? "flex" : "hidden"
-          } absolute left-0 right-0 top-[74px] flex-col gap-4 border-b border-[#F5F7FF]/10 bg-[#0B1020] p-6 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-none md:bg-transparent md:p-0`}
+          } absolute left-0 right-0 top-[74px] flex-col gap-4 border-b border-slate-200 bg-white p-6 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-none md:bg-transparent md:p-0`}
           aria-label="Main navigation"
         >
           {navItems.map(([label, href]) => {
@@ -131,8 +127,8 @@ function Header({ activeSection, onOpenResume }) {
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                className={`text-sm font-medium transition hover:text-[#4F7CFF] ${
-                  isActive ? "text-[#4F7CFF]" : "text-[#E2E8F0]/80"
+                className={`text-sm font-semibold transition hover:!text-[#0b5cff] ${
+                  isActive ? "!text-[#0b5cff]" : "!text-[#07102b]"
                 }`}
               >
                 {label}
@@ -145,26 +141,34 @@ function Header({ activeSection, onOpenResume }) {
               setOpen(false);
               onOpenResume();
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#F5F7FF]/20 bg-[#18243A] px-3.5 text-xs font-semibold leading-none text-[#F5F7FF] md:hidden"
-          >
-            Preview <Eye size={14} />
-          </button>
-        </nav>
-
-        <div className="hidden items-center gap-2 md:flex">
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#F5F7FF]/20 bg-[#18243A] px-3.5 text-xs font-semibold leading-none text-[#F5F7FF] transition hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold leading-none text-[#07102b] md:hidden"
           >
             Preview <Eye size={14} />
           </button>
           <a
             href="/images/Resume.pdf"
             download="Krishnaraj-R-Resume.pdf"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#4F7CFF] bg-[#4F7CFF] px-3.5 text-xs font-bold leading-none text-[#F5F7FF] transition hover:bg-[#3B68EB]"
+            onClick={() => setOpen(false)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0b5cff] px-3.5 text-xs font-bold leading-none !text-white md:hidden"
           >
-            Download <Download size={14} />
+            Download <Download size={14} className="text-white" />
+          </a>
+        </nav>
+
+        <div className="hidden items-center gap-2 md:flex">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold leading-none text-[#07102b] transition hover:border-[#0b5cff] hover:text-[#0b5cff]"
+          >
+            Preview <Eye size={14} />
+          </button>
+          <a
+            href="/images/Resume.pdf"
+            download="Krishnaraj-R-Resume.pdf"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#0b5cff] bg-[#0b5cff] px-3.5 text-xs font-bold leading-none !text-white transition hover:bg-[#0948cc]"
+          >
+            Download <Download size={14} className="text-white" />
           </a>
         </div>
       </div>
@@ -172,216 +176,37 @@ function Header({ activeSection, onOpenResume }) {
   );
 }
 
-function Hero() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [tiltEnabled, setTiltEnabled] = useState(false);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarsePointer = window.matchMedia("(pointer: coarse)");
-
-    const updateTiltAvailability = () => {
-      setTiltEnabled(!reducedMotion.matches && !coarsePointer.matches);
-    };
-
-    updateTiltAvailability();
-    reducedMotion.addEventListener?.("change", updateTiltAvailability);
-    coarsePointer.addEventListener?.("change", updateTiltAvailability);
-
-    return () => {
-      reducedMotion.removeEventListener?.("change", updateTiltAvailability);
-      coarsePointer.removeEventListener?.("change", updateTiltAvailability);
-    };
-  }, []);
-
-  function handleMouseMove(e) {
-    if (!tiltEnabled) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-    const y = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-    setTilt({ x, y });
-  }
-
-  return (
-    <section id="top" className="relative overflow-hidden py-16 md:py-24">
-      <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="relative z-10"
-        >
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#4F7CFF]/30 bg-[#111A2E]/80 px-4 py-1.5 text-xs font-medium text-[#E2E8F0]">
-            <span className="h-2 w-2 rounded-full bg-[#4F7CFF] shadow-[0_0_10px_#4F7CFF]" />
-            Available for Full Stack Developer opportunities
-          </div>
-
-          <h1 className="mb-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-[#F5F7FF] sm:text-5xl lg:text-6xl">
-            BUILDING <span className="text-[#4F7CFF]">DIGITAL EXPERIENCES</span>{" "}
-            THAT INSPIRE.
-          </h1>
-
-          <p className="mb-8 max-w-xl text-sm leading-relaxed text-[#A6B0C3] sm:text-base">
-            I&apos;m Krishnaraj, a developer passionate about creating modern,
-            responsive, and interactive digital experiences using modern
-            frontend technologies and the MERN stack.
-          </p>
-
-          <div className="mb-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#4F7CFF] px-6 py-3 text-sm font-bold text-[#F5F7FF] shadow-lg shadow-[#4F7CFF]/20 transition hover:-translate-y-0.5 hover:bg-[#3B68EB]"
-            >
-              View Projects <ArrowRight size={16} />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#F5F7FF]/25 bg-[#18243A]/80 px-6 py-3 text-sm font-semibold text-[#F5F7FF] transition hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
-            >
-              Contact Me <Mail size={16} />
-            </a>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 text-xs text-[#A6B0C3]">
-            <a
-              href="https://github.com/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[#4F7CFF]"
-            >
-              <Github size={16} /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/krishnaraj180"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[#4F7CFF]"
-            >
-              <Linkedin size={16} /> LinkedIn
-            </a>
-            <a
-              href={`mailto:${portfolio.email}`}
-              className="inline-flex items-center gap-1.5 transition hover:text-[#4F7CFF]"
-            >
-              <Mail size={16} /> {portfolio.email}
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55 }}
-          className="relative mx-auto flex min-h-[400px] w-full max-w-[400px] items-center justify-center"
-        >
-          <Hero3DCanvas />
-
-          {/* 3D Glass Frame with Mouse Tilt */}
-          <motion.div
-            onMouseMove={tiltEnabled ? handleMouseMove : undefined}
-            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-            animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-            transition={{ type: "spring", stiffness: 220, damping: 20 }}
-            style={{ transformStyle: "preserve-3d", perspective: 1000 }}
-            className="relative z-10 overflow-hidden rounded-3xl border border-[#F5F7FF]/20 bg-[#18243A]/60 p-2 shadow-2xl backdrop-blur-md"
-          >
-            <img
-              src="/images/krishnaraj-portrait.png"
-              alt={`${portfolio.name} portrait`}
-              className="h-[289px] w-[247px] rounded-2xl object-cover sm:h-[315px] sm:w-[272px]"
-            />
-          </motion.div>
-
-          {/* Floating Tech Pills (unobstructed perimeter) */}
-          <div className="pointer-events-none absolute -left-8 top-10 z-20 hidden rounded-full border border-[#4F7CFF]/35 bg-[#0B1020]/90 px-3 py-1 text-[10px] font-semibold text-[#F5F7FF] shadow-lg backdrop-blur-md sm:block">
-            React · Next.js
-          </div>
-          <div className="pointer-events-none absolute -right-8 bottom-16 z-20 hidden rounded-full border border-[#A78BFA]/35 bg-[#0B1020]/90 px-3 py-1 text-[10px] font-semibold text-[#A78BFA] shadow-lg backdrop-blur-md sm:block">
-            TS · Node · MongoDB
-          </div>
-
-          {/* Floating Mini Code Card */}
-          <div className="absolute -left-3 bottom-6 z-20 rounded-xl border border-[#4F7CFF]/30 bg-[#18243A]/90 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-[#4F7CFF]">
-              <Terminal size={13} />
-              <span>MERN · Next.js</span>
-            </div>
-            <p className="m-0 mt-0.5 text-[11px] text-[#E2E8F0]">
-              {portfolio.experience[0].company} Intern
-            </p>
-          </div>
-
-          {/* Floating Code Editor Snippet */}
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-4 top-8 z-20 hidden rounded-xl border border-[#A78BFA]/30 bg-[#0B1020]/90 px-3.5 py-2.5 font-mono text-[11px] shadow-xl backdrop-blur-md sm:block"
-          >
-            <div className="mb-1 flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#4F7CFF]" />
-              <span className="h-2 w-2 rounded-full bg-[#A78BFA]" />
-              <span className="text-[10px] text-[#A6B0C3]">stack.ts</span>
-            </div>
-            <p className="m-0 text-[#E2E8F0]">
-              <span className="text-[#A78BFA]">const</span> role ={" "}
-              <span className="text-[#4F7CFF]">&quot;FullStack&quot;</span>;
-            </p>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Minimal Animated Scroll Indicator */}
-      <div className="mt-10 flex justify-center">
-        <a
-          href="#about"
-          aria-label="Scroll to About section"
-          className="flex flex-col items-center gap-1.5 text-[11px] font-medium text-[#A6B0C3] transition hover:text-[#4F7CFF]"
-        >
-          <span>Scroll to explore</span>
-          <motion.span
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="h-4 w-2.5 rounded-full border border-[#4F7CFF]/60 p-0.5"
-          >
-            <span className="block h-1.5 w-1.5 rounded-full bg-[#4F7CFF]" />
-          </motion.span>
-        </a>
-      </div>
-    </section>
-  );
-}
-
 function About() {
   return (
     <section
       id="about"
-      className="border-y border-[#F5F7FF]/10 bg-[#18243A]/60 py-16"
+      className="border-y border-[#07102B]/10 bg-[#FFFFFF]/60 py-16"
     >
       <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-10 lg:grid-cols-[1fr_1fr]">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4F7CFF]">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
             About Me
           </p>
-          <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-[#F5F7FF]">
+          <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-[#07102B]">
             Crafting clean interfaces &amp; dependable full-stack systems.
           </h2>
-          <p className="mb-6 text-sm leading-relaxed text-[#A6B0C3]">
+          <p className="mb-6 text-sm leading-relaxed text-[#475569]">
             {portfolio.summary}
           </p>
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl border border-[#F5F7FF]/10 bg-[#0B1020] p-4">
-              <span className="block text-[#A6B0C3]">Degree</span>
-              <strong className="mt-1 block text-[#F5F7FF]">
+            <div className="rounded-xl border border-[#07102B]/10 bg-[#FFFFFF] p-4">
+              <span className="block text-[#475569]">Degree</span>
+              <strong className="mt-1 block text-[#07102B]">
                 B.Tech Information Technology
               </strong>
-              <span className="mt-0.5 block text-[#4F7CFF]">CGPA 8.00</span>
+              <span className="mt-0.5 block text-[#0B5CFF]">CGPA 8.00</span>
             </div>
-            <div className="rounded-xl border border-[#F5F7FF]/10 bg-[#0B1020] p-4">
-              <span className="block text-[#A6B0C3]">Location</span>
-              <strong className="mt-1 block text-[#F5F7FF]">
+            <div className="rounded-xl border border-[#07102B]/10 bg-[#FFFFFF] p-4">
+              <span className="block text-[#475569]">Location</span>
+              <strong className="mt-1 block text-[#07102B]">
                 {portfolio.location}
               </strong>
-              <span className="mt-0.5 block text-[#E2E8F0]">2022 – 2026</span>
+              <span className="mt-0.5 block text-[#1E293B]">2022 – 2026</span>
             </div>
           </div>
         </div>
@@ -390,15 +215,15 @@ function About() {
           {portfolio.workflow.map(([step, title, desc]) => (
             <div
               key={step}
-              className="rounded-2xl border border-[#F5F7FF]/10 bg-[#0B1020] p-5 transition hover:border-[#4F7CFF]/40"
+              className="rounded-2xl border border-[#07102B]/10 bg-[#FFFFFF] p-5 transition hover:border-[#0B5CFF]/40"
             >
-              <span className="mb-2 inline-block font-mono text-xs font-bold text-[#4F7CFF]">
+              <span className="mb-2 inline-block font-mono text-xs font-bold text-[#0B5CFF]">
                 {step}
               </span>
-              <h3 className="mb-1.5 text-base font-bold text-[#F5F7FF]">
+              <h3 className="mb-1.5 text-base font-bold text-[#07102B]">
                 {title}
               </h3>
-              <p className="m-0 text-xs leading-relaxed text-[#A6B0C3]">
+              <p className="m-0 text-xs leading-relaxed text-[#475569]">
                 {desc}
               </p>
             </div>
@@ -413,10 +238,10 @@ function Skills() {
   return (
     <section id="skills" className="py-16">
       <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4F7CFF]">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
           Technology Ecosystem
         </p>
-        <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-[#F5F7FF]">
+        <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-[#07102B]">
           Tools &amp; Technologies I Build With
         </h2>
 
@@ -432,9 +257,9 @@ function Skills() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#4F7CFF]/35 bg-[#111A2E]/90 px-4 py-1.5 text-xs font-semibold text-[#F5F7FF] shadow-md backdrop-blur-md"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0B5CFF]/35 bg-[#F5F8FF]/90 px-4 py-1.5 text-xs font-semibold text-[#07102B] shadow-md backdrop-blur-md"
               >
-                <span className="h-2 w-2 rounded-full bg-[#A78BFA]" />
+                <span className="h-2 w-2 rounded-full bg-[#0B5CFF]" />
                 {tech}
               </motion.span>
             ),
@@ -447,13 +272,13 @@ function Skills() {
               key={category}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.2 }}
-              className="rounded-2xl border border-[#F5F7FF]/12 bg-[#18243A] p-5 transition hover:border-[#4F7CFF]/45"
+              className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-5 transition hover:border-[#0B5CFF]/45"
             >
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111A2E] text-[#4F7CFF]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5F8FF] text-[#0B5CFF]">
                   <Icon size={18} />
                 </div>
-                <h3 className="text-base font-bold text-[#F5F7FF]">
+                <h3 className="text-base font-bold text-[#07102B]">
                   {category}
                 </h3>
               </div>
@@ -461,7 +286,7 @@ function Skills() {
                 {items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-[#F5F7FF]/12 bg-[#0B1020] px-2.5 py-1 text-xs font-medium text-[#E2E8F0] transition hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
+                    className="rounded-lg border border-[#07102B]/12 bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#1E293B] transition hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
                   >
                     {item}
                   </span>
@@ -492,18 +317,18 @@ function Projects({ onQuickView }) {
   return (
     <section
       id="projects"
-      className="border-y border-[#F5F7FF]/10 bg-[#18243A]/50 py-16"
+      className="border-y border-[#07102B]/10 bg-[#FFFFFF]/50 py-16"
     >
       <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#4F7CFF]">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0B5CFF]">
               SELECTED WORK
             </p>
-            <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-[#F5F7FF] sm:text-4xl">
+            <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-[#07102B] sm:text-4xl">
               THINGS I&apos;VE BUILT.
             </h2>
-            <p className="m-0 max-w-xl text-sm text-[#A6B0C3]">
+            <p className="m-0 max-w-xl text-sm text-[#475569]">
               Exploring ideas, solving problems, and building digital
               experiences through code.
             </p>
@@ -516,8 +341,8 @@ function Projects({ onQuickView }) {
                 onClick={() => setFilter(item)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   filter === item
-                    ? "bg-[#4F7CFF] text-[#F5F7FF]"
-                    : "border border-[#F5F7FF]/15 bg-[#0B1020] text-[#E2E8F0] hover:border-[#4F7CFF]"
+                    ? "bg-[#0B5CFF] text-white"
+                    : "border border-[#07102B]/15 bg-[#FFFFFF] text-[#1E293B] hover:border-[#0B5CFF]"
                 }`}
               >
                 {item}
@@ -535,22 +360,22 @@ function Projects({ onQuickView }) {
                 key={project.id}
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.22 }}
-                className={`flex flex-col overflow-hidden rounded-2xl border bg-[#0B1020] transition hover:border-[#4F7CFF]/50 ${
+                className={`flex flex-col overflow-hidden rounded-2xl border bg-[#FFFFFF] transition hover:border-[#0B5CFF]/50 ${
                   isCollabSpotlight
-                    ? "border-[#4F7CFF]/35 md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.15fr_1fr]"
-                    : "border-[#F5F7FF]/12"
+                    ? "border-[#0B5CFF]/35 md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.15fr_1fr]"
+                    : "border-[#07102B]/12"
                 }`}
               >
                 {/* 3D Browser Window Mockup */}
                 <a
                   href={`/projects/${project.slug}`}
-                  className="block border-b border-[#F5F7FF]/10 bg-[#18243A] lg:border-b-0 lg:border-r"
+                  className="block border-b border-[#07102B]/10 bg-[#FFFFFF] lg:border-b-0 lg:border-r"
                 >
-                  <div className="flex items-center gap-1.5 border-b border-[#F5F7FF]/10 px-3.5 py-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#4F7CFF]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#E2E8F0]/30" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#4F7CFF]/60" />
-                    <span className="ml-2 truncate font-mono text-[10px] text-[#A6B0C3]">
+                  <div className="flex items-center gap-1.5 border-b border-[#07102B]/10 px-3.5 py-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#0B5CFF]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#1E293B]/30" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#0B5CFF]/60" />
+                    <span className="ml-2 truncate font-mono text-[10px] text-[#475569]">
                       {project.slug}.krishnaraj
                     </span>
                   </div>
@@ -567,27 +392,27 @@ function Projects({ onQuickView }) {
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="mb-2 flex items-center justify-between text-[11px] font-semibold">
-                      <span className="text-[#4F7CFF]">{project.category}</span>
-                      <span className="text-[#A6B0C3]">
+                      <span className="text-[#0B5CFF]">{project.category}</span>
+                      <span className="text-[#475569]">
                         {project.projectType}
                       </span>
                     </div>
-                    <h3 className="mb-2 text-xl font-bold text-[#F5F7FF]">
+                    <h3 className="mb-2 text-xl font-bold text-[#07102B]">
                       <a
                         href={`/projects/${project.slug}`}
-                        className="hover:text-[#4F7CFF]"
+                        className="hover:text-[#0B5CFF]"
                       >
                         {project.name}
                       </a>
                     </h3>
-                    <p className="mb-4 text-xs leading-relaxed text-[#A6B0C3]">
+                    <p className="mb-4 text-xs leading-relaxed text-[#475569]">
                       {project.description}
                     </p>
                     <div className="mb-4 flex flex-wrap gap-1.5">
                       {project.stack.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-[#F5F7FF]/10 bg-[#18243A] px-2 py-0.5 text-[11px] text-[#E2E8F0]"
+                          className="rounded-md border border-[#07102B]/10 bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#1E293B]"
                         >
                           {tech}
                         </span>
@@ -595,21 +420,21 @@ function Projects({ onQuickView }) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#F5F7FF]/10 pt-3">
+                  <div className="flex items-center justify-between border-t border-[#07102B]/10 pt-3">
                     <div className="flex items-center gap-3">
                       {project.live && project.live !== "#" ? (
                         <a
                           href={project.live}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#4F7CFF] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#0B5CFF] hover:underline"
                         >
                           Live Demo <ExternalLink size={12} />
                         </a>
                       ) : (
                         <a
                           href={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#4F7CFF] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#0B5CFF] hover:underline"
                         >
                           Case Study <ArrowUpRight size={12} />
                         </a>
@@ -617,7 +442,7 @@ function Projects({ onQuickView }) {
                       <button
                         type="button"
                         onClick={() => onQuickView(project)}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#4F7CFF]/35 bg-[#4F7CFF]/10 px-2.5 py-1 text-[11px] font-semibold text-[#4F7CFF] transition hover:bg-[#4F7CFF] hover:text-[#F5F7FF]"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#0B5CFF]/35 bg-[#0B5CFF]/10 px-2.5 py-1 text-[11px] font-semibold text-[#0B5CFF] transition hover:bg-[#0B5CFF] hover:text-[#07102B]"
                       >
                         <Layers size={12} /> Explore
                       </button>
@@ -628,7 +453,7 @@ function Projects({ onQuickView }) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${project.name} GitHub`}
-                        className="text-[#A6B0C3] transition hover:text-[#4F7CFF]"
+                        className="text-[#475569] transition hover:text-[#0B5CFF]"
                       >
                         <Github size={16} />
                       </a>
@@ -649,25 +474,25 @@ function ExperienceAndEducation() {
   return (
     <section id="experience" className="py-16">
       <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#F5F7FF]/12 bg-[#18243A] p-6">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4F7CFF]">
+        <div className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
             Experience
           </p>
           <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="text-lg font-bold text-[#F5F7FF]">{exp.role}</h3>
-              <p className="text-xs font-semibold text-[#E2E8F0]">
+              <h3 className="text-lg font-bold text-[#07102B]">{exp.role}</h3>
+              <p className="text-xs font-semibold text-[#1E293B]">
                 {exp.company} · {exp.location}
               </p>
             </div>
-            <span className="rounded-full bg-[#111A2E] px-3 py-1 text-[11px] font-semibold text-[#4F7CFF]">
+            <span className="rounded-full bg-[#F5F8FF] px-3 py-1 text-[11px] font-semibold text-[#0B5CFF]">
               {exp.period}
             </span>
           </div>
-          <ul className="space-y-2 text-xs leading-relaxed text-[#A6B0C3]">
+          <ul className="space-y-2 text-xs leading-relaxed text-[#475569]">
             {exp.highlights.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <Check size={14} className="mt-0.5 shrink-0 text-[#4F7CFF]" />
+                <Check size={14} className="mt-0.5 shrink-0 text-[#0B5CFF]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -675,50 +500,50 @@ function ExperienceAndEducation() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#F5F7FF]/12 bg-[#18243A] p-6">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4F7CFF]">
+          <div className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
               Education
             </p>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111A2E] text-[#4F7CFF]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F8FF] text-[#0B5CFF]">
                 <GraduationCap size={20} />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#F5F7FF]">
+                <h3 className="text-base font-bold text-[#07102B]">
                   B.Tech Information Technology
                 </h3>
-                <p className="text-xs text-[#E2E8F0]">
+                <p className="text-xs text-[#1E293B]">
                   Anand Institute of Higher Technology (2022–2026)
                 </p>
-                <span className="mt-1 inline-block text-xs font-semibold text-[#4F7CFF]">
+                <span className="mt-1 inline-block text-xs font-semibold text-[#0B5CFF]">
                   CGPA 8.00
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#F5F7FF]/12 bg-[#18243A] p-6">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#4F7CFF]">
+          <div className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
               Certifications
             </p>
             <div className="space-y-2.5">
               {portfolio.certifications.map(([name, issuer, period]) => (
                 <div
                   key={name}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-[#F5F7FF]/10 bg-[#0B1020] px-4 py-3"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-[#07102B]/10 bg-[#FFFFFF] px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
-                    <Award size={16} className="text-[#4F7CFF]" />
+                    <Award size={16} className="text-[#0B5CFF]" />
                     <div>
-                      <strong className="block text-xs text-[#F5F7FF]">
+                      <strong className="block text-xs text-[#07102B]">
                         {name}
                       </strong>
-                      <span className="text-[11px] text-[#A6B0C3]">
+                      <span className="text-[11px] text-[#475569]">
                         {issuer}
                       </span>
                     </div>
                   </div>
-                  <span className="text-[11px] text-[#A6B0C3]">{period}</span>
+                  <span className="text-[11px] text-[#475569]">{period}</span>
                 </div>
               ))}
             </div>
@@ -741,59 +566,59 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-[#F5F7FF]/10 bg-[#18243A]/70 py-16"
+      className="border-t border-[#07102B]/10 bg-[#FFFFFF]/70 py-16"
     >
       <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
         <div className="mb-8">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#4F7CFF]">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0B5CFF]">
             LET&apos;S CONNECT
           </p>
-          <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-[#F5F7FF] sm:text-4xl">
+          <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-[#07102B] sm:text-4xl">
             LET&apos;S BUILD SOMETHING{" "}
-            <span className="text-[#4F7CFF]">AMAZING TOGETHER.</span>
+            <span className="text-[#0B5CFF]">AMAZING TOGETHER.</span>
           </h2>
-          <p className="max-w-xl text-sm text-[#A6B0C3]">
+          <p className="max-w-xl text-sm text-[#475569]">
             Have an opportunity, project idea, or just want to connect? I&apos;d
             love to hear from you.
           </p>
         </div>
 
-        <div className="relative mb-8 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-[#F5F7FF]/12 bg-[#0B1020] p-6">
+        <div className="relative mb-8 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
           {copied && (
-            <span className="absolute -top-3 right-6 rounded-full bg-[#4F7CFF] px-3 py-1 text-xs font-bold text-[#F5F7FF] shadow-lg">
+            <span className="absolute -top-3 right-6 rounded-full bg-[#0B5CFF] px-3 py-1 text-xs font-bold text-[#07102B] shadow-lg">
               {copied}
             </span>
           )}
           <div className="flex flex-wrap gap-6 text-xs">
             <div>
-              <span className="flex items-center gap-1 text-[#A6B0C3]">
-                <Mail size={12} className="text-[#4F7CFF]" /> Email
+              <span className="flex items-center gap-1 text-[#475569]">
+                <Mail size={12} className="text-[#0B5CFF]" /> Email
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy("Email", portfolio.email)}
-                className="font-semibold text-[#F5F7FF] hover:text-[#4F7CFF]"
+                className="font-semibold text-[#07102B] hover:text-[#0B5CFF]"
               >
                 {portfolio.email}
               </button>
             </div>
             <div>
-              <span className="flex items-center gap-1 text-[#A6B0C3]">
-                <Phone size={12} className="text-[#4F7CFF]" /> Phone
+              <span className="flex items-center gap-1 text-[#475569]">
+                <Phone size={12} className="text-[#0B5CFF]" /> Phone
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy("Phone", portfolio.phone)}
-                className="font-semibold text-[#F5F7FF] hover:text-[#4F7CFF]"
+                className="font-semibold text-[#07102B] hover:text-[#0B5CFF]"
               >
                 {portfolio.phone}
               </button>
             </div>
             <div>
-              <span className="flex items-center gap-1 text-[#A6B0C3]">
-                <MapPin size={12} className="text-[#4F7CFF]" /> Location
+              <span className="flex items-center gap-1 text-[#475569]">
+                <MapPin size={12} className="text-[#0B5CFF]" /> Location
               </span>
-              <span className="font-semibold text-[#F5F7FF]">
+              <span className="font-semibold text-[#07102B]">
                 {portfolio.location}
               </span>
             </div>
@@ -803,7 +628,7 @@ function Contact() {
               href="https://github.com/krishnaraj180"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#F5F7FF]/20 px-4 text-xs font-semibold text-[#F5F7FF] hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#07102B]/20 px-4 text-xs font-semibold text-[#07102B] hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
             >
               <Github size={14} /> GitHub
             </a>
@@ -811,14 +636,14 @@ function Contact() {
               href="https://linkedin.com/in/krishnaraj180"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#F5F7FF]/20 px-4 text-xs font-semibold text-[#F5F7FF] hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#07102B]/20 px-4 text-xs font-semibold text-[#07102B] hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
             >
               <Linkedin size={14} /> LinkedIn
             </a>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#293650] bg-[#18243A]/60 p-6 shadow-2xl backdrop-blur-xl md:p-8">
+        <div className="rounded-2xl border border-[#1E293B] bg-[#FFFFFF]/60 p-6 shadow-2xl backdrop-blur-xl md:p-8">
           <ContactForm />
         </div>
       </div>
@@ -858,7 +683,7 @@ export default function ProfessionalPortfolio() {
         onOpenResume={() => setResumeOpen(true)}
       />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <HeroShowcase />
         <AboutSection />
         <SkillsUniverseSection />
         <Projects onQuickView={setQuickViewProject} />
@@ -875,17 +700,17 @@ export default function ProfessionalPortfolio() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#F5F7FF]/20 bg-[#18243A]"
+            className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#07102B]/20 bg-[#FFFFFF]"
           >
-            <div className="flex items-center justify-between border-b border-[#F5F7FF]/10 px-5 py-3">
-              <strong className="text-sm text-[#F5F7FF]">
+            <div className="flex items-center justify-between border-b border-[#07102B]/10 px-5 py-3">
+              <strong className="text-sm text-[#07102B]">
                 Krishnaraj R. — Resume
               </strong>
               <div className="flex items-center gap-3">
                 <a
                   href="/images/Resume.pdf"
                   download="Krishnaraj-R-Resume.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F7CFF] px-3 py-1.5 text-xs font-bold text-[#F5F7FF] hover:bg-[#3B68EB]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B5CFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0948CC]"
                 >
                   Download <Download size={13} />
                 </a>
@@ -893,7 +718,7 @@ export default function ProfessionalPortfolio() {
                   type="button"
                   onClick={() => setResumeOpen(false)}
                   aria-label="Close resume preview"
-                  className="rounded-lg p-1 text-[#A6B0C3] hover:bg-white/10 hover:text-[#F5F7FF]"
+                  className="rounded-lg p-1 text-[#475569] hover:bg-white/10 hover:text-[#07102B]"
                 >
                   <X size={18} />
                 </button>
@@ -904,15 +729,15 @@ export default function ProfessionalPortfolio() {
               type="application/pdf"
               className="h-full w-full bg-white"
             >
-              <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#18243A] p-6 text-center">
-                <p className="text-sm text-[#E2E8F0]">
+              <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#FFFFFF] p-6 text-center">
+                <p className="text-sm text-[#1E293B]">
                   Your browser cannot display the PDF inline.
                 </p>
                 <a
                   href="/images/Resume.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#4F7CFF] px-4 py-2 text-xs font-bold text-[#F5F7FF] hover:bg-[#3B68EB]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0B5CFF] px-4 py-2 text-xs font-bold text-[#07102B] hover:bg-[#0948CC]"
                 >
                   Open Resume in New Tab <ExternalLink size={14} />
                 </a>
@@ -934,20 +759,20 @@ export default function ProfessionalPortfolio() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#F5F7FF]/20 bg-[#18243A] shadow-2xl"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#07102B]/20 bg-[#FFFFFF] shadow-2xl"
           >
-            <div className="relative aspect-[16/9] bg-[#0B1020]">
+            <div className="relative aspect-[16/9] bg-[#FFFFFF]">
               <img
                 src={quickViewProject.screenshot}
                 alt={quickViewProject.name}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#18243A] via-[#18243A]/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/30 to-transparent" />
               <div className="absolute left-5 top-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-[#F5F7FF]/20 bg-[#0B1020]/85 px-3 py-1 text-[11px] font-semibold text-[#F5F7FF]">
+                <span className="rounded-full border border-[#07102B]/20 bg-[#FFFFFF]/85 px-3 py-1 text-[11px] font-semibold text-[#07102B]">
                   {quickViewProject.category}
                 </span>
-                <span className="rounded-full border border-[#4F7CFF]/40 bg-[#4F7CFF]/15 px-3 py-1 text-[11px] font-semibold text-[#4F7CFF]">
+                <span className="rounded-full border border-[#0B5CFF]/40 bg-[#0B5CFF]/15 px-3 py-1 text-[11px] font-semibold text-[#0B5CFF]">
                   {quickViewProject.projectType}
                 </span>
               </div>
@@ -955,12 +780,12 @@ export default function ProfessionalPortfolio() {
                 type="button"
                 onClick={() => setQuickViewProject(null)}
                 aria-label="Close quick view"
-                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F7FF]/20 bg-[#0B1020]/85 text-[#F5F7FF] transition hover:border-[#4F7CFF] hover:bg-[#4F7CFF] hover:text-[#F5F7FF]"
+                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#07102B]/20 bg-[#FFFFFF]/85 text-[#07102B] transition hover:border-[#0B5CFF] hover:bg-[#0B5CFF] hover:text-[#07102B]"
               >
                 <X size={16} />
               </button>
               <div className="absolute bottom-4 left-5 right-5">
-                <h3 className="text-2xl font-extrabold tracking-tight text-[#F5F7FF]">
+                <h3 className="text-2xl font-extrabold tracking-tight text-[#07102B]">
                   {quickViewProject.name}
                 </h3>
               </div>
@@ -968,25 +793,25 @@ export default function ProfessionalPortfolio() {
 
             <div className="space-y-5 p-6">
               <div>
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4F7CFF]">
+                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#0B5CFF]">
                   Overview
                 </p>
-                <p className="text-sm leading-relaxed text-[#E2E8F0]">
+                <p className="text-sm leading-relaxed text-[#1E293B]">
                   {quickViewProject.overview || quickViewProject.problem}
                 </p>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#F5F7FF]/10 bg-[#0B1020] p-4">
-                  <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#A6B0C3]">
+                <div className="rounded-xl border border-[#07102B]/10 bg-[#FFFFFF] p-4">
+                  <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
                     Key Features
                   </p>
-                  <ul className="space-y-1.5 text-xs text-[#E2E8F0]">
+                  <ul className="space-y-1.5 text-xs text-[#1E293B]">
                     {quickViewProject.features.slice(0, 4).map((f) => (
                       <li key={f} className="flex items-start gap-2">
                         <Check
                           size={14}
-                          className="mt-0.5 shrink-0 text-[#4F7CFF]"
+                          className="mt-0.5 shrink-0 text-[#0B5CFF]"
                         />
                         <span>{f}</span>
                       </li>
@@ -994,15 +819,15 @@ export default function ProfessionalPortfolio() {
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-[#F5F7FF]/10 bg-[#0B1020] p-4">
-                  <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#A6B0C3]">
+                <div className="rounded-xl border border-[#07102B]/10 bg-[#FFFFFF] p-4">
+                  <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
                     Tech Stack
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {quickViewProject.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-[#4F7CFF]/30 bg-[#4F7CFF]/10 px-2.5 py-1 text-[11px] font-medium text-[#4F7CFF]"
+                        className="rounded-md border border-[#0B5CFF]/30 bg-[#0B5CFF]/10 px-2.5 py-1 text-[11px] font-medium text-[#0B5CFF]"
                       >
                         {tech}
                       </span>
@@ -1011,10 +836,10 @@ export default function ProfessionalPortfolio() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5F7FF]/10 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#07102B]/10 pt-4">
                 <a
                   href={`/projects/${quickViewProject.slug}`}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#4F7CFF] px-4 text-xs font-bold text-[#F5F7FF] transition hover:bg-[#3B68EB]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0B5CFF] px-4 text-xs font-bold text-white transition hover:bg-[#0948CC]"
                 >
                   Full Case Study <ArrowUpRight size={14} />
                 </a>
@@ -1024,7 +849,7 @@ export default function ProfessionalPortfolio() {
                       href={quickViewProject.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#F5F7FF]/20 bg-[#0B1020] px-4 text-xs font-semibold text-[#F5F7FF] transition hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#07102B]/20 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#07102B] transition hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
                     >
                       Live Demo <ExternalLink size={14} />
                     </a>
@@ -1034,7 +859,7 @@ export default function ProfessionalPortfolio() {
                       href={quickViewProject.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#F5F7FF]/20 bg-[#0B1020] px-4 text-xs font-semibold text-[#F5F7FF] transition hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#07102B]/20 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#07102B] transition hover:border-[#0B5CFF] hover:text-[#0B5CFF]"
                     >
                       GitHub <Github size={14} />
                     </a>
@@ -1046,19 +871,19 @@ export default function ProfessionalPortfolio() {
         </div>
       )}
 
-      <footer className="border-t border-[#F5F7FF]/10 bg-[#18243A] py-6">
+      <footer className="border-t border-[#07102B]/10 bg-[#FFFFFF] py-6">
         <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#F5F7FF]">
-            <span className="font-mono text-[#4F7CFF]">&lt;/&gt;</span>
+          <div className="flex items-center gap-2 text-sm font-bold text-[#07102B]">
+            <span className="font-mono text-[#0B5CFF]">&lt;/&gt;</span>
             <span>Krishnaraj.R</span>
-            <span className="ml-2 text-xs font-normal text-[#A6B0C3]">
+            <span className="ml-2 text-xs font-normal text-[#475569]">
               © {new Date().getFullYear()} All rights reserved.
             </span>
           </div>
           <a
             href="#top"
             aria-label="Back to top"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F7FF]/15 bg-[#0B1020] text-[#4F7CFF] transition hover:border-[#4F7CFF]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#07102B]/15 bg-[#FFFFFF] text-[#0B5CFF] transition hover:border-[#0B5CFF]"
           >
             <ArrowUp size={15} />
           </a>
