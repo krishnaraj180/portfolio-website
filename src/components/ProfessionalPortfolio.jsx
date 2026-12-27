@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  MotionConfig,
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
   ArrowUp,
@@ -31,6 +37,7 @@ import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
 import HeroShowcase from "@/components/HeroShowcase";
 import IntroLoader from "@/components/IntroLoader";
+import MagneticLink from "@/components/MagneticLink";
 import SkillsUniverseSection from "@/components/SkillsUniverseSection";
 import { portfolio } from "@/data/portfolio";
 import { projects } from "@/data/projects";
@@ -85,6 +92,12 @@ const skillEcosystem = [
   },
 ];
 
+function handleSpotlightMove(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+}
+
 function Header({ activeSection, onOpenResume }) {
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -118,7 +131,7 @@ function Header({ activeSection, onOpenResume }) {
         <nav
           className={`${
             open ? "flex" : "hidden"
-          } absolute left-0 right-0 top-[74px] flex-col gap-4 border-b border-slate-200 bg-white p-6 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-none md:bg-transparent md:p-0`}
+          } absolute left-0 right-0 top-[74px] flex-col gap-2 border-b border-slate-200 bg-white p-6 md:static md:flex md:flex-row md:items-center md:gap-1.5 md:border-none md:bg-transparent md:p-0`}
           aria-label="Main navigation"
         >
           {navItems.map(([label, href]) => {
@@ -128,10 +141,18 @@ function Header({ activeSection, onOpenResume }) {
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                className={`text-sm font-semibold transition hover:!text-[#0b5cff] ${
+                className={`relative rounded-full px-3.5 py-1.5 text-sm font-semibold transition hover:!text-[#0b5cff] ${
                   isActive ? "!text-[#0b5cff]" : "!text-[#07102b]"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    className="glass-pill absolute inset-0 -z-10 hidden !border-[#0b5cff]/25 !bg-[#0b5cff]/10 md:block"
+                    aria-hidden="true"
+                  />
+                )}
                 {label}
               </a>
             );
@@ -164,13 +185,13 @@ function Header({ activeSection, onOpenResume }) {
           >
             Preview <Eye size={14} />
           </button>
-          <a
+          <MagneticLink
             href="/images/Resume.pdf"
             download="Krishnaraj-R-Resume.pdf"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#0b5cff] bg-[#0b5cff] px-3.5 text-xs font-bold leading-none !text-white transition hover:bg-[#0948cc]"
           >
             Download <Download size={14} className="text-white" />
-          </a>
+          </MagneticLink>
         </div>
       </div>
     </header>
@@ -359,12 +380,13 @@ function Projects({ onQuickView }) {
             return (
               <motion.article
                 key={project.id}
+                onMouseMove={handleSpotlightMove}
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.22 }}
-                className={`flex flex-col overflow-hidden rounded-2xl border bg-[#FFFFFF] transition hover:border-[#0B5CFF]/50 ${
+                className={`glass spotlight-card flex flex-col overflow-hidden transition hover:border-[#0B5CFF]/50 hover:shadow-[0_16px_40px_rgba(11,92,255,0.18)] ${
                   isCollabSpotlight
                     ? "border-[#0B5CFF]/35 md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.15fr_1fr]"
-                    : "border-[#07102B]/12"
+                    : ""
                 }`}
               >
                 {/* 3D Browser Window Mockup */}
@@ -472,82 +494,167 @@ function Projects({ onQuickView }) {
 
 function ExperienceAndEducation() {
   const exp = portfolio.experience[0];
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section id="experience" className="py-16">
-      <div className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
-            Experience
+    <section id="experience" className="py-20">
+      <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
+        <div className="mb-10">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0B5CFF]">
+            MY JOURNEY
           </p>
-          <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h3 className="text-lg font-bold text-[#07102B]">{exp.role}</h3>
-              <p className="text-xs font-semibold text-[#1E293B]">
-                {exp.company} · {exp.location}
-              </p>
-            </div>
-            <span className="rounded-full bg-[#F5F8FF] px-3 py-1 text-[11px] font-semibold text-[#0B5CFF]">
-              {exp.period}
-            </span>
-          </div>
-          <ul className="space-y-2 text-xs leading-relaxed text-[#475569]">
-            {exp.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <Check size={14} className="mt-0.5 shrink-0 text-[#0B5CFF]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          <h2 className="mb-2 text-3xl font-extrabold tracking-tight text-[#07102B] sm:text-4xl">
+            EXPERIENCE &amp; EDUCATION.
+          </h2>
         </div>
 
-        <div className="space-y-4">
-          <div className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
-              Education
-            </p>
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F8FF] text-[#0B5CFF]">
-                <GraduationCap size={20} />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[#07102B]">
-                  B.Tech Information Technology
-                </h3>
-                <p className="text-xs text-[#1E293B]">
-                  Anand Institute of Higher Technology (2022–2026)
-                </p>
-                <span className="mt-1 inline-block text-xs font-semibold text-[#0B5CFF]">
-                  CGPA 8.00
-                </span>
-              </div>
-            </div>
-          </div>
+        <div ref={timelineRef} className="relative pl-8 sm:pl-10">
+          {/* Background track */}
+          <div
+            className="absolute bottom-2 left-[11px] top-2 w-[2px] rounded-full bg-blue-200/70 sm:left-[15px]"
+            aria-hidden="true"
+          />
+          {/* Scroll-drawn active blue line */}
+          <motion.div
+            style={{ scaleY: lineScaleY, transformOrigin: "top" }}
+            className="absolute bottom-2 left-[11px] top-2 w-[2px] rounded-full bg-gradient-to-b from-[#0b5cff] via-[#3b82f6] to-[#0b5cff] sm:left-[15px]"
+            aria-hidden="true"
+          />
 
-          <div className="rounded-2xl border border-[#07102B]/12 bg-[#FFFFFF] p-6">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
-              Certifications
-            </p>
-            <div className="space-y-2.5">
-              {portfolio.certifications.map(([name, issuer, period]) => (
-                <div
-                  key={name}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-[#07102B]/10 bg-[#FFFFFF] px-4 py-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <Award size={16} className="text-[#0B5CFF]" />
-                    <div>
-                      <strong className="block text-xs text-[#07102B]">
-                        {name}
-                      </strong>
+          <div className="space-y-6">
+            {/* Experience Item */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45 }}
+              className="relative"
+            >
+              <span
+                className="absolute -left-[29px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#0b5cff] bg-white shadow-[0_0_0_4px_rgba(11,92,255,0.14)] sm:-left-[33px]"
+                aria-hidden="true"
+              />
+              <div
+                onMouseMove={handleSpotlightMove}
+                className="glass spotlight-card p-6"
+              >
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
+                  Experience
+                </p>
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#07102B]">
+                      {exp.role}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#1E293B]">
+                      {exp.company} · {exp.location}
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-blue-200 bg-[#f4f7fe] px-3 py-1 text-[11px] font-semibold text-[#0B5CFF]">
+                    {exp.period}
+                  </span>
+                </div>
+                <ul className="space-y-2 text-xs leading-relaxed text-[#475569]">
+                  {exp.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check
+                        size={14}
+                        className="mt-0.5 shrink-0 text-[#0B5CFF]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* Education Item */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="relative"
+            >
+              <span
+                className="absolute -left-[29px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#0b5cff] bg-white shadow-[0_0_0_4px_rgba(11,92,255,0.14)] sm:-left-[33px]"
+                aria-hidden="true"
+              />
+              <div
+                onMouseMove={handleSpotlightMove}
+                className="glass spotlight-card p-6"
+              >
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
+                  Education
+                </p>
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0b5cff]/10 text-[#0B5CFF]">
+                    <GraduationCap size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-[#07102B]">
+                      B.Tech Information Technology
+                    </h3>
+                    <p className="text-xs text-[#1E293B]">
+                      Anand Institute of Higher Technology (2022–2026)
+                    </p>
+                    <span className="mt-1 inline-block text-xs font-semibold text-[#0B5CFF]">
+                      CGPA 8.00
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Certifications Item */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="relative"
+            >
+              <span
+                className="absolute -left-[29px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#0b5cff] bg-white shadow-[0_0_0_4px_rgba(11,92,255,0.14)] sm:-left-[33px]"
+                aria-hidden="true"
+              />
+              <div
+                onMouseMove={handleSpotlightMove}
+                className="glass spotlight-card p-6"
+              >
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0B5CFF]">
+                  Certifications
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {portfolio.certifications.map(([name, issuer, period]) => (
+                    <div
+                      key={name}
+                      className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-[#f4f7fe]/80 px-4 py-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Award size={16} className="shrink-0 text-[#0B5CFF]" />
+                        <div>
+                          <strong className="block text-xs text-[#07102B]">
+                            {name}
+                          </strong>
+                          <span className="text-[11px] text-[#475569]">
+                            {issuer}
+                          </span>
+                        </div>
+                      </div>
                       <span className="text-[11px] text-[#475569]">
-                        {issuer}
+                        {period}
                       </span>
                     </div>
-                  </div>
-                  <span className="text-[11px] text-[#475569]">{period}</span>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -644,7 +751,7 @@ function Contact() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#1E293B] bg-[#FFFFFF]/60 p-6 shadow-2xl backdrop-blur-xl md:p-8">
+        <div className="glass-strong p-3 sm:p-4">
           <ContactForm />
         </div>
       </div>
@@ -675,6 +782,7 @@ export default function ProfessionalPortfolio() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="professional-site">
       <IntroLoader />
       <a className="skip-link" href="#main-content">
@@ -892,5 +1000,6 @@ export default function ProfessionalPortfolio() {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }

@@ -167,7 +167,9 @@ export default function ProjectCaseStudy({ project, previous, next }) {
           </MagneticButton>
         </section>
         <nav
-          className="mt-16 grid gap-4 border-t border-[#d5def5] pt-6 sm:grid-cols-3"
+          className={`mt-16 grid gap-4 border-t border-[#d5def5] pt-6 ${
+            previous && next ? "sm:grid-cols-3" : "sm:grid-cols-2"
+          }`}
           aria-label="Project navigation"
         >
           <LinkCard
@@ -187,7 +189,6 @@ export default function ProjectCaseStudy({ project, previous, next }) {
               href={`/projects/${next.slug}`}
               label="Next project"
               title={next.name}
-              align="right"
             />
           )}
         </nav>
@@ -212,16 +213,16 @@ function Info({ label, value }) {
     </div>
   );
 }
-function LinkCard({ href, label, title, align = "left" }) {
+function LinkCard({ href, label, title }) {
   return (
     <a
       href={href}
-      className={`rounded-2xl border border-[#d5def5] p-5 transition hover:border-violet-300/50 ${align === "right" ? "sm:text-right" : ""}`}
+      className="glass flex flex-col justify-between p-5 text-left transition hover:-translate-y-0.5 hover:border-[#0b5cff]"
     >
-      <span className="font-mono text-[10px] uppercase tracking-[.15em] text-[#5b6785]">
+      <span className="font-mono text-[10px] font-semibold uppercase tracking-[.15em] text-[#5b6785]">
         {label}
       </span>
-      <p className="mt-3 text-lg text-[#07102b]">{title}</p>
+      <p className="mt-3 text-lg font-bold text-[#07102b]">{title}</p>
     </a>
   );
 }
