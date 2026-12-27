@@ -105,7 +105,7 @@ function Header({ activeSection, onOpenResume }) {
           className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-[#F5F7FF]"
         >
           <span className="font-mono text-[#4F7CFF]">&lt;/&gt;</span>
-          <span>Krishnaraj.dev</span>
+          <span>Krishnaraj.R</span>
         </a>
 
         <button
@@ -157,7 +157,7 @@ function Header({ activeSection, onOpenResume }) {
             onClick={onOpenResume}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#F5F7FF]/20 bg-[#18243A] px-3.5 text-xs font-semibold leading-none text-[#F5F7FF] transition hover:border-[#4F7CFF] hover:text-[#4F7CFF]"
           >
-            Preview  <Eye size={14} />
+            Preview <Eye size={14} />
           </button>
           <a
             href="/images/Resume.pdf"
@@ -197,9 +197,8 @@ function Hero() {
           </div>
 
           <h1 className="mb-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-[#F5F7FF] sm:text-5xl lg:text-6xl">
-            BUILDING{" "}
-            <span className="text-[#4F7CFF]">DIGITAL EXPERIENCES</span> THAT
-            INSPIRE.
+            BUILDING <span className="text-[#4F7CFF]">DIGITAL EXPERIENCES</span>{" "}
+            THAT INSPIRE.
           </h1>
 
           <p className="mb-8 max-w-xl text-sm leading-relaxed text-[#A6B0C3] sm:text-base">
@@ -532,7 +531,7 @@ function Projects({ onQuickView }) {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#E2E8F0]/30" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#4F7CFF]/60" />
                     <span className="ml-2 truncate font-mono text-[10px] text-[#A6B0C3]">
-                      {project.slug}.krishnaraj.dev
+                      {project.slug}.krishnaraj
                     </span>
                   </div>
                   <div className="aspect-[16/10] overflow-hidden">
@@ -1031,7 +1030,7 @@ export default function ProfessionalPortfolio() {
         <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm font-bold text-[#F5F7FF]">
             <span className="font-mono text-[#4F7CFF]">&lt;/&gt;</span>
-            <span>Krishnaraj.dev</span>
+            <span>Krishnaraj.R</span>
             <span className="ml-2 text-xs font-normal text-[#A6B0C3]">
               © {new Date().getFullYear()} All rights reserved.
             </span>

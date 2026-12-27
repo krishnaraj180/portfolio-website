@@ -21,7 +21,7 @@ export default function GitHubStats() {
           }),
           fetch(
             `https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`,
-            { headers: { Accept: "application/vnd.github+json" } }
+            { headers: { Accept: "application/vnd.github+json" } },
           ),
         ]);
 
@@ -31,11 +31,11 @@ export default function GitHubStats() {
 
         const totalStars = repoList.reduce(
           (sum, r) => sum + (r.stargazers_count || 0),
-          0
+          0,
         );
         const totalForks = repoList.reduce(
           (sum, r) => sum + (r.forks_count || 0),
-          0
+          0,
         );
 
         setStats({
@@ -50,7 +50,7 @@ export default function GitHubStats() {
           repoList
             .filter((r) => !r.fork && r.description)
             .sort((a, b) => b.stargazers_count - a.stargazers_count)
-            .slice(0, 3)
+            .slice(0, 3),
         );
       } catch {
         setError(true);
@@ -102,7 +102,10 @@ export default function GitHubStats() {
 
       {loading && (
         <div className="flex items-center gap-3 text-sm text-zinc-500">
-          <span className="spinner" style={{ width: 14, height: 14, borderWidth: 1.5 }} />
+          <span
+            className="spinner"
+            style={{ width: 14, height: 14, borderWidth: 1.5 }}
+          />
           Loading GitHub stats…
         </div>
       )}

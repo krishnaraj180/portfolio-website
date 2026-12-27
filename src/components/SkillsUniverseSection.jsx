@@ -15,13 +15,28 @@ import {
 } from "lucide-react";
 
 const ORBIT_TECHS = [
-  { name: "React.js", desc: "Component-based UI library for interactive web apps." },
-  { name: "Next.js", desc: "Full-stack React framework with App Router & SSR." },
-  { name: "JavaScript", desc: "Core language powering dynamic web experiences." },
-  { name: "TypeScript", desc: "Typed JavaScript for scalable, maintainable code." },
+  {
+    name: "React.js",
+    desc: "Component-based UI library for interactive web apps.",
+  },
+  {
+    name: "Next.js",
+    desc: "Full-stack React framework with App Router & SSR.",
+  },
+  {
+    name: "JavaScript",
+    desc: "Core language powering dynamic web experiences.",
+  },
+  {
+    name: "TypeScript",
+    desc: "Typed JavaScript for scalable, maintainable code.",
+  },
   { name: "Node.js", desc: "Server-side JavaScript runtime for fast APIs." },
   { name: "MongoDB", desc: "NoSQL document database for flexible schemas." },
-  { name: "Tailwind CSS", desc: "Utility-first CSS for rapid responsive styling." },
+  {
+    name: "Tailwind CSS",
+    desc: "Utility-first CSS for rapid responsive styling.",
+  },
   { name: "Redux Toolkit", desc: "Predictable centralized state management." },
   { name: "Socket.IO", desc: "Real-time bidirectional event communication." },
 ];
@@ -72,8 +87,10 @@ function UniverseCore() {
 
   useFrame(({ pointer }) => {
     if (!groupRef.current) return;
-    groupRef.current.rotation.y += (pointer.x * 0.5 - groupRef.current.rotation.y) * 0.05;
-    groupRef.current.rotation.x += (-pointer.y * 0.35 - groupRef.current.rotation.x) * 0.05;
+    groupRef.current.rotation.y +=
+      (pointer.x * 0.5 - groupRef.current.rotation.y) * 0.05;
+    groupRef.current.rotation.x +=
+      (-pointer.y * 0.35 - groupRef.current.rotation.x) * 0.05;
   });
 
   return (
@@ -158,9 +175,21 @@ export default function SkillsUniverseSection() {
                 gl={{ antialias: true, alpha: true }}
               >
                 <ambientLight intensity={0.7} />
-                <directionalLight position={[4, 4, 4]} intensity={2} color="#F5F7FF" />
-                <pointLight position={[-4, -2, 3]} intensity={1.8} color="#4F7CFF" />
-                <pointLight position={[3, -3, 2]} intensity={1.4} color="#A78BFA" />
+                <directionalLight
+                  position={[4, 4, 4]}
+                  intensity={2}
+                  color="#F5F7FF"
+                />
+                <pointLight
+                  position={[-4, -2, 3]}
+                  intensity={1.8}
+                  color="#4F7CFF"
+                />
+                <pointLight
+                  position={[3, -3, 2]}
+                  intensity={1.4}
+                  color="#A78BFA"
+                />
                 <Suspense fallback={null}>
                   <UniverseCore />
                 </Suspense>

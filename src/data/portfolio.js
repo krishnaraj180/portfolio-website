@@ -41,8 +41,20 @@ export const portfolio = {
   ],
   workflow: [
     ["01", "Understand", "Clarify the audience, goals and must-have features."],
-    ["02", "Shape", "Plan the structure, architecture and visual direction before building."],
-    ["03", "Build", "Develop responsive interfaces, APIs and connect the required data end-to-end."],
-    ["04", "Refine", "Test across screen sizes, polish details and prepare for deployment."],
+    [
+      "02",
+      "Shape",
+      "Plan the structure, architecture and visual direction before building.",
+    ],
+    [
+      "03",
+      "Build",
+      "Develop responsive interfaces, APIs and connect the required data end-to-end.",
+    ],
+    [
+      "04",
+      "Refine",
+      "Test across screen sizes, polish details and prepare for deployment.",
+    ],
   ],
 };

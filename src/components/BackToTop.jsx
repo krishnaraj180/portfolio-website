@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+} from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 export default function BackToTop() {
@@ -32,4 +37,3 @@ export default function BackToTop() {
     </AnimatePresence>
   );
 }
-

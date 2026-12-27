@@ -9,8 +9,10 @@ function Sculpture() {
 
   useFrame(({ pointer }) => {
     if (!groupRef.current) return;
-    groupRef.current.rotation.y += (pointer.x * 0.45 - groupRef.current.rotation.y) * 0.05;
-    groupRef.current.rotation.x += (-pointer.y * 0.3 - groupRef.current.rotation.x) * 0.05;
+    groupRef.current.rotation.y +=
+      (pointer.x * 0.45 - groupRef.current.rotation.y) * 0.05;
+    groupRef.current.rotation.x +=
+      (-pointer.y * 0.3 - groupRef.current.rotation.x) * 0.05;
   });
 
   return (
