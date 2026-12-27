@@ -174,8 +174,28 @@ function Header({ activeSection, onOpenResume }) {
 
 function Hero() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [tiltEnabled, setTiltEnabled] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
+
+    const updateTiltAvailability = () => {
+      setTiltEnabled(!reducedMotion.matches && !coarsePointer.matches);
+    };
+
+    updateTiltAvailability();
+    reducedMotion.addEventListener?.("change", updateTiltAvailability);
+    coarsePointer.addEventListener?.("change", updateTiltAvailability);
+
+    return () => {
+      reducedMotion.removeEventListener?.("change", updateTiltAvailability);
+      coarsePointer.removeEventListener?.("change", updateTiltAvailability);
+    };
+  }, []);
 
   function handleMouseMove(e) {
+    if (!tiltEnabled) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
     const y = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
@@ -258,7 +278,7 @@ function Hero() {
 
           {/* 3D Glass Frame with Mouse Tilt */}
           <motion.div
-            onMouseMove={handleMouseMove}
+            onMouseMove={tiltEnabled ? handleMouseMove : undefined}
             onMouseLeave={() => setTilt({ x: 0, y: 0 })}
             animate={{ rotateX: tilt.x, rotateY: tilt.y }}
             transition={{ type: "spring", stiffness: 220, damping: 20 }}
@@ -268,7 +288,7 @@ function Hero() {
             <img
               src="/images/krishnaraj-portrait.png"
               alt={`${portfolio.name} portrait`}
-              className="h-[340px] w-[290px] rounded-2xl object-cover sm:h-[370px] sm:w-[320px]"
+              className="h-[289px] w-[247px] rounded-2xl object-cover sm:h-[315px] sm:w-[272px]"
             />
           </motion.div>
 
