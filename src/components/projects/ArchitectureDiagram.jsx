@@ -5,12 +5,12 @@ export default function ArchitectureDiagram({ nodes = [] }) {
   const [active, setActive] = useState(null);
   if (!nodes.length)
     return (
-      <div className="rounded-2xl border border-zinc-800 p-6 text-sm text-zinc-500">
+      <div className="rounded-2xl border border-[#d5def5] p-6 text-sm text-[#5b6785]">
         Architecture details are not documented for this project yet.
       </div>
     );
   return (
-    <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+    <div className="overflow-hidden rounded-2xl border border-[#d5def5] bg-[#f4f7fe] p-4">
       <svg
         viewBox="0 0 100 70"
         className="h-auto w-full"
@@ -39,8 +39,8 @@ export default function ArchitectureDiagram({ nodes = [] }) {
               width="18"
               height="10"
               rx="2"
-              fill={active === node.id ? "#a78bfa" : "#18181b"}
-              stroke="#a78bfa"
+              fill={active === node.id ? "#0b5cff" : "#18181b"}
+              stroke="#0b5cff"
               strokeOpacity={active === node.id ? 1 : 0.5}
               whileHover={{ scale: 1.04 }}
             />
@@ -56,7 +56,7 @@ export default function ArchitectureDiagram({ nodes = [] }) {
           </g>
         ))}
       </svg>
-      <div className="mt-3 min-h-10 border-t border-zinc-800 pt-3 text-sm text-zinc-400">
+      <div className="mt-3 min-h-10 border-t border-[#d5def5] pt-3 text-sm text-[#3d4766]">
         {active
           ? nodes.find((node) => node.id === active)?.detail
           : "Select a component to inspect its role."}

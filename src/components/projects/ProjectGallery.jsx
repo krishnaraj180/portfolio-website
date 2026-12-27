@@ -26,7 +26,7 @@ export default function ProjectGallery({ project }) {
   const image = images[active];
   return (
     <div>
-      <div className="group relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+      <div className="group relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#d5def5] bg-[#f4f7fe]">
         <Image
           src={image.src}
           alt={image.caption || `${project.name} screenshot`}
@@ -39,14 +39,16 @@ export default function ProjectGallery({ project }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open screenshot fullscreen"
-          className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/60 p-2 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 focus:opacity-100"
+          className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/60 p-2 text-[#07102b] opacity-0 backdrop-blur transition group-hover:opacity-100 focus:opacity-100"
         >
           <Maximize2 size={16} />
         </button>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 pt-14">
-          <p className="text-sm text-zinc-200">{image.caption}</p>
-        </div>
       </div>
+      {image.caption && (
+        <p className="mt-3 text-sm font-medium text-[#3d4766]">
+          {image.caption}
+        </p>
+      )}
       <div className="mt-3 flex items-center gap-2">
         {images.map((item, index) => (
           <button
@@ -55,7 +57,7 @@ export default function ProjectGallery({ project }) {
             onClick={() => setActive(index)}
             aria-label={`Show screenshot ${index + 1}`}
             aria-pressed={active === index}
-            className={`relative h-14 w-20 overflow-hidden rounded-lg border ${active === index ? "border-violet-300" : "border-zinc-800 opacity-60"}`}
+            className={`relative h-14 w-20 overflow-hidden rounded-lg border ${active === index ? "border-[#0b5cff]" : "border-[#d5def5] opacity-60"}`}
           >
             <Image
               src={item.src}
@@ -94,7 +96,7 @@ export default function ProjectGallery({ project }) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close screenshot viewer"
-                className="absolute right-0 top-0 rounded-full border border-white/20 bg-black/70 p-3 text-white"
+                className="absolute right-0 top-0 rounded-full border border-white/20 bg-black/70 p-3 text-[#07102b]"
               >
                 <X size={18} />
               </button>
@@ -104,7 +106,7 @@ export default function ProjectGallery({ project }) {
                     type="button"
                     onClick={previous}
                     aria-label="Previous screenshot"
-                    className="absolute left-3 top-1/2 rounded-full border border-white/20 bg-black/70 p-3 text-white"
+                    className="absolute left-3 top-1/2 rounded-full border border-white/20 bg-black/70 p-3 text-[#07102b]"
                   >
                     <ChevronLeft />
                   </button>
@@ -112,7 +114,7 @@ export default function ProjectGallery({ project }) {
                     type="button"
                     onClick={next}
                     aria-label="Next screenshot"
-                    className="absolute right-3 top-1/2 rounded-full border border-white/20 bg-black/70 p-3 text-white"
+                    className="absolute right-3 top-1/2 rounded-full border border-white/20 bg-black/70 p-3 text-[#07102b]"
                   >
                     <ChevronRight />
                   </button>

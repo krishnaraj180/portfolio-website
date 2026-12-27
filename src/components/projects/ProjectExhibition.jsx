@@ -13,7 +13,7 @@ export default function ProjectExhibition({ projects }) {
           </p>
           <h2
             id="flagship-projects"
-            className="mt-3 text-3xl tracking-[-.04em] text-white sm:text-5xl"
+            className="mt-3 text-3xl tracking-[-.04em] text-[#07102b] sm:text-5xl"
           >
             Products with a point of view
             <span className="text-violet-300">.</span>
