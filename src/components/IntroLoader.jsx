@@ -72,14 +72,17 @@ export default function IntroLoader() {
 
           <div className="relative z-10 text-center">
             <div className="overflow-hidden">
-              <motion.h1
+              <motion.div
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="m-0 text-4xl font-extrabold tracking-tight text-[#07102b] sm:text-5xl"
               >
-                Krishnaraj <span className="text-[#0b5cff]">R</span>
-              </motion.h1>
+                <img
+                  src="/kr-logo.svg"
+                  alt="Krishnaraj R."
+                  className="mx-auto h-20 w-auto sm:h-24"
+                />
+              </motion.div>
             </div>
 
             <motion.p

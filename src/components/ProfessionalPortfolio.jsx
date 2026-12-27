@@ -110,13 +110,17 @@ function Header({ activeSection, onOpenResume }) {
         style={{ scaleX, transformOrigin: "0%" }}
         className="h-[2px] w-full bg-[#0b5cff]"
       />
-      <div className="mx-auto flex min-h-[72px] w-[min(1180px,calc(100%-32px))] items-center justify-between gap-4">
+      <div className="mx-auto grid min-h-[72px] w-[min(1180px,calc(100%-32px))] grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
         <a
           href="#top"
-          className="flex items-center gap-2 text-lg font-extrabold tracking-tight !text-[#07102b]"
+          aria-label="Krishnaraj R - Home"
+          className="group flex shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight !text-[#07102b]"
         >
-          <span className="font-mono text-[#0b5cff]">&lt;/&gt;</span>
-          <span>Krishnaraj.R</span>
+          <img
+            src="/kr-logo.svg"
+            alt=""
+            className="h-8 w-auto transition duration-200 ease-out group-hover:scale-105 group-hover:drop-shadow-[0_0_10px_rgba(11,92,255,0.35)] md:h-10"
+          />
         </a>
 
         <button
@@ -132,7 +136,7 @@ function Header({ activeSection, onOpenResume }) {
         <nav
           className={`${
             open ? "flex" : "hidden"
-          } absolute left-0 right-0 top-[74px] flex-col gap-2 border-b border-slate-200 bg-white p-6 md:static md:flex md:flex-row md:items-center md:gap-1.5 md:border-none md:bg-transparent md:p-0`}
+          } absolute left-0 right-0 top-[74px] flex-col gap-2 border-b border-slate-200 bg-white p-6 md:static md:flex md:flex-row md:items-center md:justify-self-center md:gap-1.5 md:border-none md:bg-transparent md:p-0`}
           aria-label="Main navigation"
         >
           {navItems.map(([label, href]) => {
@@ -178,7 +182,7 @@ function Header({ activeSection, onOpenResume }) {
           </a>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 md:flex md:justify-self-end">
           <button
             type="button"
             onClick={onOpenResume}
@@ -940,8 +944,7 @@ export default function ProfessionalPortfolio() {
       <footer className="border-t border-[#07102B]/10 bg-[#FFFFFF] py-6">
         <div className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm font-bold text-[#07102B]">
-            <span className="font-mono text-[#0B5CFF]">&lt;/&gt;</span>
-            <span>Krishnaraj.R</span>
+            <img src="/kr-logo.svg" alt="" className="h-8 w-auto" />
             <span className="ml-2 text-xs font-normal text-[#475569]">
               © {new Date().getFullYear()} All rights reserved.
             </span>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Mail, ArrowRight } from "lucide-react";
 import { Caveat } from "next/font/google";
+import { AnimatePresence, motion } from "framer-motion";
 import MagneticLink from "@/components/MagneticLink";
 import {
   SiJavascript,
@@ -132,6 +133,7 @@ const SKILL_BUBBLES = [
 export default function HeroShowcase() {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -140,6 +142,16 @@ export default function HeroShowcase() {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+
+    const roleTimer = window.setInterval(() => {
+      setRoleIndex((current) => (current + 1) % 2);
+    }, 2500);
+
+    return () => window.clearInterval(roleTimer);
+  }, [reducedMotion]);
 
   function handleMouseMove(e) {
     if (reducedMotion) return;
@@ -226,9 +238,40 @@ export default function HeroShowcase() {
               </svg>
             </span>
           </h1>
-          <p className="mb-4 text-xl font-bold text-[#07102b] sm:text-2xl">
-            <span className="text-[#0b5cff]">MERN</span> Stack Developer
-          </p>
+          <div className="relative mb-5 h-[3.75rem] w-full overflow-hidden sm:h-10" aria-hidden="true">
+            {reducedMotion ? (
+              <p className="m-0 flex h-full items-center text-base font-bold leading-tight text-[#07102b] sm:text-xl">
+                <span className="text-[#0b5cff]">MERN</span>&nbsp;Stack &amp;&nbsp;
+                <span className="text-[#0b5cff]">Frontend</span>&nbsp;Developer
+              </p>
+            ) : (
+              <AnimatePresence initial={false} mode="wait">
+                <motion.p
+                  key={roleIndex}
+                  initial={{ opacity: 0, y: "100%" }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: "-100%" }}
+                  transition={{ duration: 0.45, ease: "easeInOut" }}
+                  className="absolute inset-0 m-0 flex items-center text-base font-bold leading-tight text-[#07102b] sm:text-xl"
+                >
+                  {roleIndex === 0 ? (
+                    <>
+                      <span className="text-[#0b5cff]">MERN</span>&nbsp;Stack
+                      Developer
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-[#0b5cff]">Frontend</span>&nbsp;
+                      Developer
+                    </>
+                  )}
+                </motion.p>
+              </AnimatePresence>
+            )}
+          </div>
+          <span className="sr-only">
+            MERN Stack Developer. Frontend Developer.
+          </span>
           <p className="mb-8 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
             I&apos;m Krishnaraj, a developer passionate about creating modern,
             responsive, and interactive digital experiences using the MERN

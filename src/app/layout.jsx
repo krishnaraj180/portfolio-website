@@ -45,9 +45,6 @@ export const metadata = {
       "Selected projects, skills and experience from full stack developer Krishnaraj R.",
     images: ["/images/Npm registry.png"],
   },
-  icons: {
-    icon: "/images/krishnaraj-portrait.png",
-  },
 };
 
 const jsonLd = {
