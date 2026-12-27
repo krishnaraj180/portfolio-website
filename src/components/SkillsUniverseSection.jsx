@@ -153,7 +153,7 @@ export default function SkillsUniverseSection() {
                 key={category}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-2xl border border-[#1E293B] bg-[#FFFFFF]/80 p-5 backdrop-blur-md transition hover:border-[#0B5CFF]/60 hover:shadow-[0_12px_32px_-12px_rgba(79,124,255,0.28)]"
+                className="glass p-5 transition hover:border-[#0b5cff]/50 hover:shadow-[0_14px_34px_-10px_rgba(11,92,255,0.2)]"
               >
                 <button
                   type="button"
