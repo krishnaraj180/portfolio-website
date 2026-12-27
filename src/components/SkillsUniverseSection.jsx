@@ -97,23 +97,30 @@ export default function SkillsUniverseSection() {
         </div>
 
         {/* Interactive 3D Technology Universe */}
-        <div className="mb-12 rounded-2xl border border-[#1E293B] bg-[#F5F8FF]/75 p-6 backdrop-blur-xl md:p-8">
+        <div className="mb-12 overflow-hidden rounded-3xl border border-blue-200/70 bg-gradient-to-br from-[#f4f7fe] via-white to-[#eef4ff] p-6 shadow-[0_14px_40px_-12px_rgba(11,92,255,0.14)] md:p-8">
           <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative flex h-[230px] items-center justify-center">
+            <div className="relative flex h-[260px] items-center justify-center rounded-2xl border border-blue-100 bg-white/70 shadow-inner">
+              <div
+                className="pointer-events-none absolute h-44 w-44 rounded-full bg-[#0b5cff]/10 blur-2xl"
+                aria-hidden="true"
+              />
               <UniverseCanvas />
             </div>
 
-            <div>
-              <div className="mb-5 rounded-xl border border-[#0B5CFF]/30 bg-[#FFFFFF]/80 p-4">
-                <p className="m-0 text-sm font-bold text-[#07102B]">
-                  {activeTech.name}
-                </p>
-                <p className="m-0 mt-1 text-xs leading-relaxed text-[#475569]">
+            <div className="flex flex-col justify-center">
+              <div className="mb-5 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
+                <div className="mb-1.5 flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#0b5cff]" />
+                  <p className="m-0 text-base font-extrabold text-[#07102b]">
+                    {activeTech.name}
+                  </p>
+                </div>
+                <p className="m-0 text-xs leading-relaxed text-[#3d4766]">
                   {activeTech.desc}
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {ORBIT_TECHS.map((tech) => {
                   const isSelected = activeTech.name === tech.name;
                   return (
@@ -122,10 +129,10 @@ export default function SkillsUniverseSection() {
                       type="button"
                       onMouseEnter={() => setActiveTech(tech)}
                       onClick={() => setActiveTech(tech)}
-                      className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                      className={`rounded-xl border px-3.5 py-2.5 text-center text-xs font-semibold transition ${
                         isSelected
-                          ? "border-[#0B5CFF] bg-[#0B5CFF] text-white shadow-lg shadow-[#0B5CFF]/30"
-                          : "border-[#1E293B] bg-[#FFFFFF] text-[#1E293B] hover:border-[#0B5CFF] hover:text-[#07102B]"
+                          ? "border-[#0b5cff] bg-[#0b5cff] !text-white shadow-md shadow-[#0b5cff]/25"
+                          : "border-slate-200 bg-white !text-[#07102b] hover:border-[#0b5cff] hover:!text-[#0b5cff]"
                       }`}
                     >
                       {tech.name}

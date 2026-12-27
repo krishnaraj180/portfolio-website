@@ -31,29 +31,29 @@ function UniverseCore() {
       </Float>
       <Torus args={[1.65, 0.025, 16, 80]} rotation={[Math.PI / 3, 0.4, 0]}>
         <meshStandardMaterial
-          color="#4F7CFF"
-          emissive="#4F7CFF"
-          emissiveIntensity={0.6}
+          color="#0B5CFF"
+          emissive="#0B5CFF"
+          emissiveIntensity={0.35}
           roughness={0.2}
-          metalness={0.9}
+          metalness={0.85}
         />
       </Torus>
       <Torus args={[2.0, 0.02, 16, 80]} rotation={[-Math.PI / 4, 0.6, 0]}>
         <meshStandardMaterial
-          color="#A78BFA"
-          emissive="#A78BFA"
-          emissiveIntensity={0.55}
+          color="#1D4ED8"
+          emissive="#1D4ED8"
+          emissiveIntensity={0.3}
           roughness={0.2}
-          metalness={0.9}
+          metalness={0.85}
         />
       </Torus>
       <Sparkles
         count={24}
         scale={4.5}
-        size={1.5}
+        size={1.8}
         speed={0.3}
-        opacity={0.45}
-        color="#A78BFA"
+        opacity={0.75}
+        color="#0B5CFF"
       />
     </group>
   );
