@@ -12,6 +12,17 @@ import {
 } from "@react-three/drei";
 import { motion } from "framer-motion";
 import {
+  SiJavascript,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiReact,
+  SiRedux,
+  SiSocketdotio,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
+import {
   ChevronDown,
   Code2,
   Database,
@@ -117,6 +128,18 @@ const LABEL_POSITIONS = ORBIT_LABELS.map((_, index) => {
   return [Math.cos(angle) * 2.05, Math.sin(angle) * 1.22, 0.12];
 });
 
+const TECH_LOGOS = {
+  "React.js": { Icon: SiReact, color: "#61DAFB" },
+  "Next.js": { Icon: SiNextdotjs, color: "#FFFFFF" },
+  JavaScript: { Icon: SiJavascript, color: "#F7DF1E" },
+  TypeScript: { Icon: SiTypescript, color: "#3178C6" },
+  "Node.js": { Icon: SiNodedotjs, color: "#339933" },
+  MongoDB: { Icon: SiMongodb, color: "#47A248" },
+  "Tailwind CSS": { Icon: SiTailwindcss, color: "#06B6D4" },
+  "Redux Toolkit": { Icon: SiRedux, color: "#764ABC" },
+  "Socket.IO": { Icon: SiSocketdotio, color: "#FFFFFF" },
+};
+
 function OrbitLabels({ activeTechName, mobile, reducedMotion }) {
   const orbitRef = useRef(null);
   const labels = mobile
@@ -135,6 +158,7 @@ function OrbitLabels({ activeTechName, mobile, reducedMotion }) {
       {labels.map((tech) => {
         const position = LABEL_POSITIONS[tech.index];
         const isSelected = tech.name === activeTechName;
+        const { Icon, color } = TECH_LOGOS[tech.name];
         return (
           <Html
             key={tech.name}
@@ -143,15 +167,22 @@ function OrbitLabels({ activeTechName, mobile, reducedMotion }) {
             distanceFactor={4.6}
             zIndexRange={[0, 10]}
             className="pointer-events-none"
+            aria-label={tech.name}
+            title={tech.name}
           >
             <span
-              className={`pointer-events-none block max-w-[90px] rounded-full border px-2 py-1 text-center text-[9px] font-semibold leading-tight whitespace-nowrap shadow-lg backdrop-blur-sm sm:max-w-[116px] sm:px-2.5 sm:text-[10px] ${
+              title={tech.name}
+              className={`pointer-events-none flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/15 bg-[#0B1020]/80 shadow-lg backdrop-blur-sm transition-transform duration-200 sm:h-11 sm:w-11 ${
                 isSelected
-                  ? "border-[#4F7CFF]/80 bg-[#4F7CFF]/25 text-[#F5F7FF] shadow-[#4F7CFF]/30"
-                  : "border-[#A78BFA]/35 bg-[#0B1020]/85 text-[#E2E8F0]"
+                  ? "scale-125 border-[#4F7CFF]/80 bg-[#4F7CFF]/20 shadow-[0_0_18px_rgba(79,124,255,0.75)]"
+                  : "scale-100"
               }`}
             >
-              {tech.name}
+              <Icon
+                aria-hidden="true"
+                className="h-4 w-4 sm:h-5 sm:w-5"
+                color={color}
+              />
             </span>
           </Html>
         );
