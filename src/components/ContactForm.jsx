@@ -2,7 +2,15 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Github,
+  Linkedin,
+  Mail,
+  Send,
+} from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 
 const inputVariant = {
@@ -99,20 +107,72 @@ export default function ContactForm() {
   ];
 
   const inputClasses =
-    "form-control accent-input mt-2 w-full rounded-md border border-white/10 px-4 py-3 outline-none transition-all duration-300 placeholder:text-zinc-500 focus:border-[var(--accent-color)] focus:shadow-[0_0_0_3px_rgba(34,211,238,0.1)]";
+    "form-control accent-input mt-2 w-full rounded-xl border border-[#d5def5] bg-[#f7f9ff] px-4 py-3 text-sm text-[#07102b] outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-[#0b5cff] focus:bg-white focus:shadow-[0_0_0_3px_rgba(11,92,255,0.12)]";
 
   return (
-    <motion.form
-      ref={formRef}
-      action={`https://formsubmit.co/ajax/${portfolio.email}`}
-      method="POST"
-      onSubmit={handleSubmit}
-      aria-busy={status === "sending"}
-      className="glass p-6 sm:p-8"
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-    >
+    <div className="grid overflow-hidden rounded-[24px] bg-white shadow-[0_20px_50px_-15px_rgba(11,92,255,0.18)] lg:grid-cols-[0.85fr_1.15fr]">
+      {/* Left Blue Gradient Panel */}
+      <div className="flex flex-col justify-between bg-gradient-to-br from-[#0a4ff0] to-[#04184f] p-8 text-white sm:p-10">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-200">
+            GET IN TOUCH
+          </p>
+          <h3 className="m-0 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            Let&apos;s build something great together.
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-blue-100">
+            Share a few details about the opportunity or project and I&apos;ll
+            reply by email.
+          </p>
+        </div>
+
+        <div className="mt-8 space-y-4 text-sm">
+          <a
+            href={`mailto:${portfolio.email}`}
+            className="flex items-center gap-3 text-blue-100 transition hover:text-white"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
+              <Mail size={16} />
+            </span>
+            <span>{portfolio.email}</span>
+          </a>
+          <a
+            href="https://github.com/krishnaraj180"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-3 text-blue-100 transition hover:text-white"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
+              <Github size={16} />
+            </span>
+            <span>github.com/krishnaraj180</span>
+          </a>
+          <a
+            href="https://linkedin.com/in/krishnaraj180"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-3 text-blue-100 transition hover:text-white"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
+              <Linkedin size={16} />
+            </span>
+            <span>linkedin.com/in/krishnaraj180</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Right White Form Panel */}
+      <motion.form
+        ref={formRef}
+        action={`https://formsubmit.co/ajax/${portfolio.email}`}
+        method="POST"
+        onSubmit={handleSubmit}
+        aria-busy={status === "sending"}
+        className="bg-white p-6 sm:p-8 lg:p-10"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.15 }}
+      >
       {/* Honeypot spam trap */}
       <input
         type="text"
@@ -129,17 +189,16 @@ export default function ContactForm() {
       <motion.h3
         variants={inputVariant}
         custom={0}
-        className="text-xl font-bold"
+        className="text-xl font-bold text-[#07102b]"
       >
         Let&apos;s start a conversation
       </motion.h3>
       <motion.p
         variants={inputVariant}
         custom={1}
-        className="mt-2 text-sm leading-6 text-zinc-400"
+        className="mt-1.5 text-sm leading-6 text-[#3d4766]"
       >
-        Share a few details about the opportunity or project and I&apos;ll reply
-        by email.
+        Fill out the form below and I&apos;ll get back to you shortly.
       </motion.p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -149,12 +208,12 @@ export default function ContactForm() {
             key={f.id}
             variants={inputVariant}
             custom={i + 2}
-            className="text-sm text-zinc-300"
+            className="text-sm font-semibold text-[#07102b]"
           >
             <span>
               {f.label}
               {!f.required && (
-                <span className="text-zinc-500"> (optional)</span>
+                <span className="font-normal text-[#5b6785]"> (optional)</span>
               )}
             </span>
             <input
@@ -174,7 +233,7 @@ export default function ContactForm() {
         <motion.label
           variants={inputVariant}
           custom={5}
-          className="text-sm text-zinc-300"
+          className="text-sm font-semibold text-[#07102b]"
         >
           <span>What do you need?</span>
           <select
@@ -196,10 +255,10 @@ export default function ContactForm() {
         <motion.label
           variants={inputVariant}
           custom={6}
-          className="text-sm text-zinc-300"
+          className="text-sm font-semibold text-[#07102b]"
         >
           <span>
-            Budget range <span className="text-zinc-500">(optional)</span>
+            Budget range <span className="font-normal text-[#5b6785]">(optional)</span>
           </span>
           <input
             id="contact-budget"
@@ -215,10 +274,10 @@ export default function ContactForm() {
         <motion.label
           variants={inputVariant}
           custom={7}
-          className="text-sm text-zinc-300"
+          className="text-sm font-semibold text-[#07102b]"
         >
           <span>
-            Target timeline <span className="text-zinc-500">(optional)</span>
+            Target timeline <span className="font-normal text-[#5b6785]">(optional)</span>
           </span>
           <select
             id="contact-timeline"
@@ -238,7 +297,7 @@ export default function ContactForm() {
         <motion.label
           variants={inputVariant}
           custom={8}
-          className="text-sm text-zinc-300 sm:col-span-2"
+          className="text-sm font-semibold text-[#07102b] sm:col-span-2"
         >
           <span>Project details</span>
           <textarea
@@ -277,7 +336,7 @@ export default function ContactForm() {
       <motion.p
         variants={inputVariant}
         custom={10}
-        className="mt-3 text-xs text-zinc-500"
+        className="mt-3 text-xs font-normal text-[#5b6785]"
       >
         Your details are only used to reply to this inquiry.
       </motion.p>
@@ -311,5 +370,6 @@ export default function ContactForm() {
         )}
       </AnimatePresence>
     </motion.form>
+    </div>
   );
 }
