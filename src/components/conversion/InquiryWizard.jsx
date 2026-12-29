@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { calculateEstimate, PROJECT_TYPES } from "@/config/pricing";
 
@@ -26,6 +26,7 @@ export default function InquiryWizard({ initialEstimate = {} }) {
   });
   const [status, setStatus] = useState("idle");
   const [reference, setReference] = useState("");
+  const honeypotRef = useRef(null);
   const estimate = useMemo(
     () => calculateEstimate(initialEstimate),
     [initialEstimate],
@@ -47,10 +48,17 @@ export default function InquiryWizard({ initialEstimate = {} }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ client, ...details, estimate: initialEstimate }),
+        body: JSON.stringify({
+          client,
+          ...details,
+          estimate: initialEstimate,
+          _honey: honeypotRef.current?.value || "",
+        }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message);
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Unable to submit this inquiry.");
+      }
       setReference(result.reference || "received");
       setStatus("success");
     } catch {
@@ -203,6 +211,15 @@ export default function InquiryWizard({ initialEstimate = {} }) {
           />
         </div>
       )}
+      <input
+        ref={honeypotRef}
+        type="text"
+        name="_honey"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       {status === "error" && (
         <p role="alert" className="mt-5 text-sm text-red-300">
           We could not submit this inquiry. Please try again or email directly.

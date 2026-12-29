@@ -31,8 +31,8 @@ export default function ContactForm() {
   const [toast, setToast] = useState(null);
   const formRef = useRef(null);
 
-  function showToast(type, message) {
-    setToast({ type, message });
+  function showToast(type, message, actionHref = null) {
+    setToast({ type, message, actionHref });
     setTimeout(() => setToast(null), 5000);
   }
 
@@ -42,17 +42,13 @@ export default function ContactForm() {
     const form = event.currentTarget;
 
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
       const result = await response.json().catch(() => ({}));
-      if (
-        !response.ok ||
-        result.success === false ||
-        result.success === "false"
-      ) {
+      if (!response.ok || result.success !== true) {
         throw new Error(result.message || "Submission failed");
       }
 
@@ -65,9 +61,24 @@ export default function ContactForm() {
       setTimeout(() => setStatus("idle"), 3000);
     } catch (error) {
       setStatus("error");
+      const formData = new FormData(form);
+      const mailtoBody = [
+        `Name: ${formData.get("name") || ""}`,
+        `Email: ${formData.get("email") || ""}`,
+        `Phone: ${formData.get("phone") || ""}`,
+        `Project type: ${formData.get("projectType") || ""}`,
+        `Budget: ${formData.get("budget") || ""}`,
+        `Timeline: ${formData.get("timeline") || ""}`,
+        "",
+        `Project details:\n${formData.get("message") || ""}`,
+      ].join("\n");
+      const mailtoHref = `mailto:${portfolio.email}?subject=${encodeURIComponent(
+        "New portfolio inquiry",
+      )}&body=${encodeURIComponent(mailtoBody)}`;
       showToast(
         "error",
-        error.message || "Something went wrong. Please email me directly.",
+        error.message || "Email delivery is unavailable right now.",
+        mailtoHref,
       );
       setTimeout(() => setStatus("idle"), 3000);
     }
@@ -164,7 +175,7 @@ export default function ContactForm() {
       {/* Right White Form Panel */}
       <motion.form
         ref={formRef}
-        action={`https://formsubmit.co/ajax/${portfolio.email}`}
+        action="/api/contact"
         method="POST"
         onSubmit={handleSubmit}
         aria-busy={status === "sending"}
@@ -182,9 +193,6 @@ export default function ContactForm() {
         autoComplete="off"
         aria-hidden="true"
       />
-      <input type="hidden" name="_subject" value="New portfolio inquiry" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
 
       <motion.h3
         variants={inputVariant}
@@ -370,7 +378,17 @@ export default function ContactForm() {
             ) : (
               <AlertCircle size={18} className="mt-0.5 shrink-0 text-red-300" />
             )}
-            {toast.message}
+            <div className="flex flex-col items-center gap-1">
+              <span>{toast.message}</span>
+              {toast.actionHref && (
+                <a
+                  href={toast.actionHref}
+                  className="font-semibold underline underline-offset-2 hover:text-white"
+                >
+                  Open email app instead
+                </a>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
