@@ -29,7 +29,148 @@ const inputVariant = {
 export default function ContactForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [toast, setToast] = useState(null);
+  const [errors, setErrors] = useState({});
   const formRef = useRef(null);
+
+  function validateField(name, value) {
+    if (
+      name === "name" &&
+      (!value.trim() || !/^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(value.trim()))
+    ) {
+      return "Enter a valid name using alphabets only";
+    }
+
+    if (name === "email") {
+      const email = value.trim().toLowerCase();
+      if (!email || !/^[^\s@]+@gmail\.com$/.test(email)) {
+        return "Enter a valid Gmail address (name@gmail.com)";
+      }
+    }
+
+    if (name === "phone" && value && !/^\d{10}$/.test(value)) {
+      return "Enter a 10-digit phone number";
+    }
+
+    if (name === "budget" && value && !/^\d+$/.test(value)) {
+      return "Enter numbers only";
+    }
+
+    if (name === "message" && value.trim().length < 10) {
+      return "Enter at least 10 characters about your project";
+    }
+
+    return "";
+  }
+
+  function normalizeField(field) {
+    if (field.name === "email") {
+      field.value = field.value.trim().toLowerCase();
+    }
+    if (field.name === "phone") {
+      field.value = field.value.replace(/\D/g, "").slice(0, 10);
+    }
+    if (field.name === "budget") {
+      field.value = field.value.replace(/\D/g, "");
+    }
+  }
+
+  function handleFieldBlur(event) {
+    const field = event.currentTarget;
+    normalizeField(field);
+    setErrors((current) => ({
+      ...current,
+      [field.name]: validateField(field.name, field.value),
+    }));
+  }
+
+  function handleFieldChange(event) {
+    const field = event.currentTarget;
+    if (field.name === "name") {
+      field.value = field.value.replace(/[^A-Za-z\s]/g, "");
+    }
+    if (field.name === "email") {
+      field.value = field.value.toLowerCase();
+    }
+    if (field.name === "phone") {
+      field.value = field.value.replace(/\D/g, "").slice(0, 10);
+    }
+    if (field.name === "budget") {
+      field.value = field.value.replace(/\D/g, "");
+    }
+
+    if (errors[field.name]) {
+      setErrors((current) => ({
+        ...current,
+        [field.name]: validateField(field.name, field.value),
+      }));
+    }
+  }
+
+  function handleDigitsPaste(event) {
+    event.preventDefault();
+    const field = event.currentTarget;
+    const pastedDigits = event.clipboardData.getData("text").replace(/\D/g, "");
+    const start = field.selectionStart ?? field.value.length;
+    const end = field.selectionEnd ?? field.value.length;
+    const nextValue = `${field.value.slice(0, start)}${pastedDigits}${field.value.slice(end)}`.replace(
+      /\D/g,
+      "",
+    );
+    field.value =
+      field.maxLength > 0 ? nextValue.slice(0, field.maxLength) : nextValue;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    if (errors[field.name]) {
+      setErrors((current) => ({
+        ...current,
+        [field.name]: validateField(field.name, field.value),
+      }));
+    }
+  }
+
+  function handlePhoneBeforeInput(event) {
+    if (event.data && /\D/.test(event.data)) {
+      event.preventDefault();
+    }
+  }
+
+  function handleNamePaste(event) {
+    event.preventDefault();
+    const field = event.currentTarget;
+    const pastedLetters = event.clipboardData
+      .getData("text")
+      .replace(/[^A-Za-z\s]/g, "");
+    const start = field.selectionStart ?? field.value.length;
+    const end = field.selectionEnd ?? field.value.length;
+    field.value = `${field.value.slice(0, start)}${pastedLetters}${field.value.slice(end)}`
+      .replace(/[^A-Za-z\s]/g, "");
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function handleNameBeforeInput(event) {
+    if (event.data && /[^A-Za-z\s]/.test(event.data)) {
+      event.preventDefault();
+    }
+  }
+
+  function validateForm(form) {
+    const emailField = form.elements.email;
+    const phoneField = form.elements.phone;
+    const budgetField = form.elements.budget;
+    const nameField = form.elements.name;
+    const messageField = form.elements.message;
+    normalizeField(emailField);
+    normalizeField(phoneField);
+    normalizeField(budgetField);
+    const nextErrors = {
+      name: validateField("name", nameField.value),
+      email: validateField("email", emailField.value),
+      phone: validateField("phone", phoneField.value),
+      budget: validateField("budget", budgetField.value),
+      message: validateField("message", messageField.value),
+    };
+    setErrors(nextErrors);
+    return !Object.values(nextErrors).some(Boolean);
+  }
 
   function showToast(type, message, actionHref = null) {
     setToast({ type, message, actionHref });
@@ -40,6 +181,11 @@ export default function ContactForm() {
     event.preventDefault();
     setStatus("sending");
     const form = event.currentTarget;
+
+    if (!validateForm(form)) {
+      setStatus("idle");
+      return;
+    }
 
     try {
       const response = await fetch("/api/contact", {
@@ -110,10 +256,11 @@ export default function ContactForm() {
       id: "contact-phone",
       name: "phone",
       type: "tel",
+      inputMode: "numeric",
       autoComplete: "tel",
       required: false,
-      maxLength: 25,
-      placeholder: "+91 98765 43210",
+      maxLength: 10,
+      placeholder: "9876543210",
     },
   ];
 
@@ -178,6 +325,7 @@ export default function ContactForm() {
         action="/api/contact"
         method="POST"
         onSubmit={handleSubmit}
+        noValidate
         aria-busy={status === "sending"}
         className="bg-white p-6 sm:p-8 lg:p-10"
         initial="hidden"
@@ -228,12 +376,33 @@ export default function ContactForm() {
               id={f.id}
               name={f.name}
               type={f.type}
+              inputMode={f.inputMode}
               autoComplete={f.autoComplete}
               required={f.required}
               maxLength={f.maxLength}
               placeholder={f.placeholder}
               className={inputClasses}
+              aria-invalid={Boolean(errors[f.name])}
+              onBlur={handleFieldBlur}
+              onChange={handleFieldChange}
+              {...(f.name === "phone"
+                ? {
+                    inputMode: "numeric",
+                    onBeforeInput: handlePhoneBeforeInput,
+                    onPaste: handleDigitsPaste,
+                  }
+                : f.name === "name"
+                  ? {
+                      onBeforeInput: handleNameBeforeInput,
+                      onPaste: handleNamePaste,
+                    }
+                : {})}
             />
+            {errors[f.name] && (
+              <span role="alert" className="mt-1 block text-xs font-normal text-red-600">
+                {errors[f.name]}
+              </span>
+            )}
           </motion.label>
         ))}
 
@@ -275,7 +444,17 @@ export default function ContactForm() {
             inputMode="numeric"
             placeholder="e.g. ₹25,000 — ₹50,000"
             className={inputClasses}
+            aria-invalid={Boolean(errors.budget)}
+            onBeforeInput={handlePhoneBeforeInput}
+            onBlur={handleFieldBlur}
+            onChange={handleFieldChange}
+            onPaste={handleDigitsPaste}
           />
+          {errors.budget && (
+            <span role="alert" className="mt-1 block text-xs font-normal text-red-600">
+              {errors.budget}
+            </span>
+          )}
         </motion.label>
 
         {/* Timeline */}
@@ -317,7 +496,15 @@ export default function ContactForm() {
             rows={5}
             placeholder="What are you hoping to build?"
             className={`${inputClasses} resize-y`}
+            aria-invalid={Boolean(errors.message)}
+            onBlur={handleFieldBlur}
+            onChange={handleFieldChange}
           />
+          {errors.message && (
+            <span role="alert" className="mt-1 block text-xs font-normal text-red-600">
+              {errors.message}
+            </span>
+          )}
         </motion.label>
       </div>
 

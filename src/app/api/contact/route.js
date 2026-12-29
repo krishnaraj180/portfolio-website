@@ -15,7 +15,8 @@ const MAX_LENGTHS = {
   timeline: 120,
   message: 2000,
 };
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailPattern = /^[^\s@]+@gmail\.com$/;
+const namePattern = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 
 function checkRateLimit(ip) {
   const now = Date.now();
@@ -56,7 +57,7 @@ function normalizeSubmission(body) {
   const client = body.client || body;
   return {
     name: clean(client.name, MAX_LENGTHS.name),
-    email: clean(client.email, MAX_LENGTHS.email),
+    email: clean(client.email, MAX_LENGTHS.email).toLowerCase(),
     phone: clean(client.phone, MAX_LENGTHS.phone),
     service: clean(
       body.service || body.projectType || body.projectName || body.businessCategory,
@@ -133,13 +134,37 @@ export async function POST(request) {
     }
 
     const submission = normalizeSubmission(body);
-    if (
-      !submission.name ||
-      !emailPattern.test(submission.email) ||
-      !submission.message
-    ) {
+    if (!emailPattern.test(submission.email)) {
       return Response.json(
-        { message: "Please provide your name, a valid email, and project details." },
+        { message: "Enter a valid Gmail address (name@gmail.com)" },
+        { status: 400 },
+      );
+    }
+
+    if (submission.phone && !/^\d{10}$/.test(submission.phone)) {
+      return Response.json(
+        { message: "Enter a 10-digit phone number" },
+        { status: 400 },
+      );
+    }
+
+    if (submission.budget && !/^\d+$/.test(submission.budget)) {
+      return Response.json(
+        { message: "Enter numbers only" },
+        { status: 400 },
+      );
+    }
+
+    if (!namePattern.test(submission.name)) {
+      return Response.json(
+        { message: "Enter a valid name using alphabets only" },
+        { status: 400 },
+      );
+    }
+
+    if (!submission.message) {
+      return Response.json(
+        { message: "Please provide your name and project details." },
         { status: 400 },
       );
     }
