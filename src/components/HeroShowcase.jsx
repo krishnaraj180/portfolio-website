@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Mail, ArrowRight } from "lucide-react";
 import { Caveat } from "next/font/google";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import MagneticLink from "@/components/MagneticLink";
 import {
@@ -300,9 +301,13 @@ export default function HeroShowcase() {
             className="pointer-events-none absolute bottom-4 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-sky-300/35 blur-3xl"
             aria-hidden="true"
           />
-          <img
+          <Image
             src="/hero-photo.png"
             alt="Krishnaraj R."
+            width={1165}
+            height={1350}
+            sizes="(max-width: 1024px) 288px, 420px"
+            priority
             className="absolute bottom-0 left-1/2 z-10 h-[94%] w-auto -translate-x-1/2 object-contain object-bottom drop-shadow-2xl"
           />
 

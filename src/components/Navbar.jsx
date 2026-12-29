@@ -47,7 +47,7 @@ export default function Navbar() {
           aria-label="Primary navigation"
         >
           <a
-            href="#home"
+            href="#top"
             className="font-mono text-xs font-bold tracking-[.28em] text-white"
           >
             KRISHNA<span className="accent-text">.</span>

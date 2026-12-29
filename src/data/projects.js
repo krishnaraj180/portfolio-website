@@ -82,7 +82,6 @@ export const projects = [
       "Verify and document backend architecture if source materials are provided.",
       "Add deeper workflow evidence only after implementation is confirmed.",
     ],
-    live: "#",
     github: "https://github.com/krishnaraj180/CollabBoard",
     inquiryCategory: "SaaS product development",
     accent: "#A78BFA",
@@ -255,9 +254,7 @@ export const projects = [
       "Testing information is not documented in the available project record.",
     outcomes:
       "Verified outcome: a responsive package registry interface is available with a live demo link.",
-    future: [
-      "Add verified screenshots for additional package workflows if available.",
-    ],
+    future: [],
     live: "https://npm-registry-nu.vercel.app/",
     github: "https://github.com/krishnaraj180/NPM-Registry.git",
     inquiryCategory: "API integration",
@@ -352,7 +349,6 @@ export const projects = [
     outcomes:
       "Verified outcome: a responsive event discovery and booking interface is represented in the supplied project record.",
     future: [],
-    live: "#",
     github: "https://github.com/krishnaraj180/EventHub-Booking-platform-.git",
     inquiryCategory: "Web application",
     accent: "#A78BFA",
@@ -392,7 +388,6 @@ export const projects = [
     outcomes:
       "Verified outcome: a responsive food ordering interface is represented in the supplied project record.",
     future: [],
-    live: "#",
     github: "https://github.com/krishnaraj180/Food-Delivery-App.git",
     inquiryCategory: "Web application",
     accent: "#A78BFA",
@@ -490,7 +485,6 @@ export const projects = [
     outcomes:
       "Verified outcome: a reusable component and UI pattern collection is represented in the supplied project record.",
     future: [],
-    live: "#",
     github: "https://github.com/krishnaraj180/Resuable-File.git",
     inquiryCategory: "Responsive UI development",
     accent: "#A78BFA",
@@ -546,7 +540,6 @@ export const projects = [
     testing: "Not documented in the available project record.",
     outcomes: "Client project currently used for dairy management workflows.",
     future: [],
-    live: "#",
     github: "https://github.com/krishnaraj180/milkid.git",
     inquiryCategory: "Full stack application",
     accent: "#2563EB",
