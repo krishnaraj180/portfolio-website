@@ -26,10 +26,10 @@ export default function PrivacyPage() {
             <h2 className="text-xl text-white">Why it is collected</h2>
             <p className="mt-2">
               The information is used to understand your request and reply about
-              the proposed project. Inquiry submissions are forwarded through
-              FormSubmit for email delivery. This site does not currently use
-              analytics, advertising cookies, a database or an authenticated
-              dashboard.
+              the proposed project. Inquiry submissions are stored securely in
+              the portfolio&apos;s contact database so they can be reviewed and
+              answered. This site does not currently use analytics, advertising
+              cookies or an authenticated dashboard.
             </p>
           </section>
           <section>
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl text-white">Third parties</h2>
             <p className="mt-2">
-              FormSubmit receives submitted contact information to provide email
-              delivery. Do not include passwords, payment details or other
+              Contact inquiry data is stored in Supabase to provide the contact
+              workflow. Do not include passwords, payment details or other
               unnecessary sensitive data in the form.
             </p>
           </section>

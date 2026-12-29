@@ -1,5 +1,9 @@
 import "./globals.css";
 import { portfolio } from "@/data/portfolio";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://krishnaraj-portfolio.vercel.app";
@@ -79,7 +83,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="font-sans"
+      className={cn("font-sans", "font-sans", geist.variable)}
       style={{
         "--color-background": portfolio.theme.background,
         "--color-surface": portfolio.theme.surface,
