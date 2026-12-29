@@ -35,9 +35,9 @@ export const metadata = {
     siteName: "Krishnaraj R. Portfolio",
     images: [
       {
-        url: "/images/Npm registry.png",
+        url: "/images/social-preview.jpg",
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "Krishnaraj R. Portfolio",
       },
     ],
@@ -47,7 +47,7 @@ export const metadata = {
     title: "Krishnaraj R. | Full Stack Developer",
     description:
       "Selected projects, skills and experience from full stack developer Krishnaraj R.",
-    images: ["/images/Npm registry.png"],
+    images: ["/images/social-preview.jpg"],
   },
 };
 

@@ -33,6 +33,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import AboutSection from "@/components/AboutSection";
 import ContactDock from "@/components/ContactDock";
 import ContactForm from "@/components/ContactForm";
@@ -440,11 +441,13 @@ function Projects({ onQuickView }) {
                       {project.slug}.krishnaraj
                     </span>
                   </div>
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
                       src={project.screenshot}
                       alt={project.name}
+                      fill
                       loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
                     />
                   </div>
@@ -828,9 +831,11 @@ export default function ProfessionalPortfolio() {
             className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#07102B]/20 bg-[#FFFFFF] shadow-2xl"
           >
             <div className="relative aspect-[16/9] bg-[#FFFFFF]">
-              <img
+              <Image
                 src={quickViewProject.screenshot}
                 alt={quickViewProject.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/30 to-transparent" />
